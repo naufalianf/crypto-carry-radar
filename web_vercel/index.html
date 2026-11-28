@@ -10,6 +10,9 @@
 <meta name="theme-color" content="#0a0d12">
 <style>
   :root{
+    /* Tanpa ini UA stylesheet memberi <dialog> warna teks canvastext (hitam):
+       deklarasi UA langsung ke elemen mengalahkan warna warisan dari body. */
+    color-scheme:dark;
     --bg:#0a0d12; --panel:#12161d; --line:#1e2530; --txt:#e8eef5; --mut:#8b97a6;
     --acc:#3ddc97; --warn:#ffcc66; --bad:#ff8a8a; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
@@ -127,7 +130,7 @@
   /* Perbesar: kartu grafik dipindah ke <dialog> tengah, latar diburamkan.
      <dialog> native memberi Esc + backdrop gratis; lebar dikunci ke rasio viewBox
      (720/420) supaya grafik mengisi layar tanpa ruang kosong atau gambar gepeng. */
-  #cm{border:1px solid var(--line);border-radius:12px;padding:0;background:var(--panel)}
+  #cm{border:1px solid var(--line);border-radius:12px;padding:0;background:var(--panel);color:var(--txt)}
   #cm::backdrop{background:#05070bb3;backdrop-filter:blur(7px)}
   #cm .chart{margin:0;border:0;border-radius:12px;padding:12px 14px}
   #cm .chart small{display:none}
