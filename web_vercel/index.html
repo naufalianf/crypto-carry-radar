@@ -336,6 +336,7 @@ function render() {
   if (filter === "carry" && tanpaSpot) {
     document.getElementById("more").textContent += " · " + tanpaSpot + " koin tanpa pasar spot disembunyikan (klik \"semua\" untuk melihatnya)";
   }
+  document.getElementById("more").textContent += " · klik nama simbol untuk melihat candle";
   const lb = document.getElementById("f-lim");
   lb.textContent = limited ? "top " + TOP_N : "semua " + (data.rows || []).length;
   lb.classList.toggle("on", limited);
@@ -530,13 +531,17 @@ document.getElementById("q").oninput = e => {
 // sama (index price), tapi funding tidak tampil di candle. Perp API
 // (fapi.binance.com) diblokir di jaringan pengguna, jadi tidak dipakai.
 const KLINES = "https://data-api.binance.vision/api/v3/klines";
-let cSym = null, cIv = "4h";
+let cSym = null, cIv = "4h", cRow = null;
 const IV_LABEL = {"1h": "1 jam", "4h": "4 jam", "1d": "1 hari"};
 
 async function loadCandles(sym, iv) {
   cSym = sym; cIv = iv;
   const sec = document.getElementById("chart");
+  const baruDibuka = sec.hidden;
   sec.hidden = false;
+  // Panel ini di bawah tabel — di layar HP seringkali di bawah lipatan. Tanpa
+  // digulirkan, orang mengklik simbol dan melihat "tidak terjadi apa-apa".
+  if (baruDibuka) sec.scrollIntoView({ block: "start", behavior: "smooth" });
   document.getElementById("c-sym").textContent = sym;
   document.getElementById("c-meta").textContent = "memuat…";
   document.getElementById("c-svg").innerHTML = "";
@@ -549,6 +554,7 @@ async function loadCandles(sym, iv) {
   // cek ini, browser hanya dapat "Failed to fetch" — pesan yang tidak menjelaskan apa pun.
   const row = (data?.rows || []).find(r => r.symbol === sym);
   if (row && row.has_spot === false) { gagalCandle(sym, "tidak punya pasar spot"); return; }
+  cRow = row || null;   // drawCandles butuh angka kaki spot untuk catatan kaki
   try {
     const r = await fetch(`${KLINES}?symbol=${encodeURIComponent(sym)}&interval=${iv}&limit=120`,
                           {cache: "no-store"});
@@ -609,9 +615,18 @@ function drawCandles(k, sym, iv) {
   document.getElementById("c-meta").innerHTML =
     `${esc(IV_LABEL[iv])} · ${k.length} candle · terakhir <b>${fmtPx(c[c.length - 1])}</b> ` +
     `<span class="${chg < 0 ? "pnl-neg" : "pnl-pos"}">${(chg > 0 ? "+" : "") + chg.toFixed(2)}%</span>`;
-  document.getElementById("c-note").textContent =
-    "Candle spot, bukan perpetual. Untuk carry kita, arah harga tidak penting — keduanya netral. " +
-    "Grafik ini untuk melihat volatilitas dan likuiditas, bukan untuk sinyal masuk.";
+  // Catatan kaki memuat dua hal: angka likuiditas kaki spot (yang menentukan gate)
+  // dan penjelasan fungsi grafik. Satu tempat supaya tidak saling menimpa.
+  const row = cRow;   // angka kaki spot disimpan loadCandles (drawCandles tak punya scope-nya)
+  {
+    const n = [];
+    if (row && row.spot_spread_bps != null) n.push("spread spot " + row.spot_spread_bps.toFixed(1) + " bps");
+    if (row && row.spot_vol_musd != null) n.push("vol spot " + row.spot_vol_musd.toFixed(0) + " jt$/24j");
+    if (row && row.depth_spot_usd != null) n.push("kedalaman " + Math.round(row.depth_spot_usd).toLocaleString("id-ID") + "$");
+    document.getElementById("c-note").textContent =
+      (n.length ? "Kaki spot: " + n.join(" · ") + ". " : "") +
+      "Candle spot, bukan perpetual — arah harga tidak penting untuk carry. Grafik ini untuk melihat volatilitas, bukan sinyal masuk.";
+  }
 }
 
 function fmtPx(v) {
