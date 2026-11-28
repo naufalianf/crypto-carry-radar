@@ -112,6 +112,13 @@
   .chart small{color:var(--mut);font-size:12px}
   /* panel candle: baris kontrol di atas grafik */
   #chart{margin:14px 0 0}
+  #chart .cwrap{position:relative}
+  #chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+  #chart .ctip{position:absolute;pointer-events:none;z-index:2;background:var(--panel2,#161c26);
+    border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:11px/1.5 var(--mono);
+    color:var(--txt);white-space:nowrap;box-shadow:0 4px 14px #0006}
+  #chart .ctip b{font-weight:600}
+  #chart .ctip .k{color:var(--mut)}
   #chart .chead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
   #chart .chead b{font:600 14px/1.3 var(--mono)}
   #chart .chead .meta2{color:var(--mut);font-size:12px}
@@ -207,7 +214,10 @@
         </span>
         <button id="c-close" aria-label="tutup grafik">tutup</button>
       </div>
-      <svg id="c-svg" viewBox="0 0 720 260" role="img" aria-labelledby="c-sym c-meta"></svg>
+      <div class="cwrap">
+        <svg id="c-svg" viewBox="0 0 720 260" role="img" aria-labelledby="c-sym c-meta"></svg>
+        <div id="c-tip" class="ctip" hidden></div>
+      </div>
       <small id="c-note"></small>
     </div>
   </section>
@@ -531,7 +541,7 @@ document.getElementById("q").oninput = e => {
 // sama (index price), tapi funding tidak tampil di candle. Perp API
 // (fapi.binance.com) diblokir di jaringan pengguna, jadi tidak dipakai.
 const KLINES = "https://data-api.binance.vision/api/v3/klines";
-let cSym = null, cIv = "4h", cRow = null;
+let cSym = null, cIv = "4h", cRow = null, cGeom = null;
 const IV_LABEL = {"1h": "1 jam", "4h": "4 jam", "1d": "1 hari"};
 
 async function loadCandles(sym, iv) {
@@ -611,7 +621,14 @@ function drawCandles(k, sym, iv) {
   const chg = (c[c.length - 1] / o[0] - 1) * 100;
   const lastY = Y(c[c.length - 1]).toFixed(1);
   document.getElementById("c-svg").innerHTML = grid + tx + body +
-    `<line x1="${ml}" x2="${W - mr}" y1="${lastY}" y2="${lastY}" stroke="var(--warn)" stroke-dasharray="3 3" opacity=".7"/>`;
+    `<line x1="${ml}" x2="${W - mr}" y1="${lastY}" y2="${lastY}" stroke="var(--warn)" stroke-dasharray="3 3" opacity=".7"/>` +
+    // lapisan crosshair: dibuat sekali, digerakkan tanpa menggambar ulang candle
+    `<g id="c-cross" opacity="0" pointer-events="none">` +
+      `<line id="cx-v" y1="${mt}" y2="${H - mb}" stroke="var(--mut)" stroke-dasharray="2 2" opacity=".8"/>` +
+      `<line id="cx-h" x1="${ml}" x2="${W - mr}" stroke="var(--mut)" stroke-dasharray="2 2" opacity=".8"/>` +
+      `<text id="cx-px" x="${W - mr + 6}" y="0" fill="var(--warn)" font-size="10" font-family="var(--mono)"></text>` +
+    `</g>`;
+  cGeom = {k, o, h, l, c, X, Y, W, H, ml, mr, mt, mb, iv, hi, lo, sp};
   document.getElementById("c-meta").innerHTML =
     `${esc(IV_LABEL[iv])} · ${k.length} candle · terakhir <b>${fmtPx(c[c.length - 1])}</b> ` +
     `<span class="${chg < 0 ? "pnl-neg" : "pnl-pos"}">${(chg > 0 ? "+" : "") + chg.toFixed(2)}%</span>`;
@@ -649,6 +666,69 @@ document.getElementById("c-close").onclick = () => {
   document.getElementById("chart").hidden = true;
   cSym = null;
 };
+
+// Crosshair + kotak OHLC. Tanpa ini orang tidak bisa membaca harga tepat di satu
+// candle — mata hanya bisa menebak dari label grid terdekat.
+// Sentuh (HP) juga didukung: satu jari = baca candle, gulir vertikal tetap jalan
+// karena touch-action:pan-y di SVG.
+const svgC = document.getElementById("c-svg");
+const tip = document.getElementById("c-tip");
+
+function bacaCandle(ev) {
+  if (!cGeom || !cGeom.k.length) return;
+  const g = cGeom;
+  const box = svgC.getBoundingClientRect();
+  // viewBox 720x260 diskalakan ke lebar layar -> ubah koordinat layar ke koordinat gambar
+  const px = (ev.clientX - box.left) / box.width * g.W;
+  const py = (ev.clientY - box.top) / box.height * g.H;
+  const plotW = g.W - g.ml - g.mr;
+  if (px < g.ml || px > g.W - g.mr) { sorok(); return; }
+  let i = Math.floor((px - g.ml) / plotW * g.k.length);
+  i = Math.max(0, Math.min(g.k.length - 1, i));
+
+  const cross = document.getElementById("c-cross");
+  const cv = document.getElementById("cx-v"), ch = document.getElementById("cx-h");
+  const cpx = document.getElementById("cx-px");
+  cv.setAttribute("x1", g.X(i).toFixed(1)); cv.setAttribute("x2", g.X(i).toFixed(1));
+  ch.setAttribute("y1", py.toFixed(1)); ch.setAttribute("y2", py.toFixed(1));
+  // kebalikan dari Y(): koordinat gambar -> harga
+  const hargaKursor = g.hi - (py - g.mt) / (g.H - g.mt - g.mb) * g.sp;
+  cpx.setAttribute("y", (+py + 4).toFixed(1));
+  cpx.textContent = fmtPx(hargaKursor);
+  cross.setAttribute("opacity", "1");
+
+  const o = g.o[i], h = g.h[i], l = g.l[i], c = g.c[i];
+  const chg = (c / o - 1) * 100;
+  const up = c >= o;
+  const d = new Date(+g.k[i][0]);
+  const waktu = g.iv === "1d"
+    ? d.toISOString().slice(0, 10)
+    : d.toISOString().slice(0, 10) + " " + d.toISOString().slice(11, 16) + " UTC";
+  tip.innerHTML =
+    `<div class="k">${esc(waktu)}</div>` +
+    `<div><span class="k">O</span> ${fmtPx(o)} <span class="k">H</span> ${fmtPx(h)}</div>` +
+    `<div><span class="k">L</span> ${fmtPx(l)} <span class="k">C</span> <b>${fmtPx(c)}</b></div>` +
+    `<div class="${up ? "pnl-pos" : "pnl-neg"}">${(chg > 0 ? "+" : "") + chg.toFixed(2)}%</div>`;
+  tip.hidden = false;
+  // kotak digeser supaya tidak keluar tepi kanan/kiri
+  const tw = tip.offsetWidth, bw = box.width;
+  let left = ev.clientX - box.left + 14;
+  if (left + tw > bw - 4) left = ev.clientX - box.left - tw - 14;
+  tip.style.left = Math.max(4, left) + "px";
+  tip.style.top = Math.max(4, ev.clientY - box.top - 34) + "px";
+}
+
+function sorok() {
+  tip.hidden = true;
+  const cross = document.getElementById("c-cross");
+  if (cross) cross.setAttribute("opacity", "0");
+}
+
+svgC.addEventListener("mousemove", bacaCandle);
+svgC.addEventListener("mouseleave", sorok);
+svgC.addEventListener("touchstart", ev => { if (ev.touches[0]) bacaCandle(ev.touches[0]); }, {passive: true});
+svgC.addEventListener("touchmove", ev => { if (ev.touches[0]) bacaCandle(ev.touches[0]); }, {passive: true});
+svgC.addEventListener("touchend", sorok);
 
 loadPaper();
 setInterval(loadPaper, 180000);
