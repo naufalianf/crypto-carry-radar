@@ -115,7 +115,7 @@
      - desktop >=1180px   -> panel menempel di kanan, tabel menyempit, tidak ada lompatan
      Dulu panel dipaksa jadi popup penuh layar; itu bukan yang diminta. */
   #chart{margin:14px 0 0}
-  #chart .cwrap{position:relative}
+  .chart .cwrap{position:relative}
   @media (min-width:1180px){
     .wrap{max-width:none}
     body.candle-dock .split{display:grid;grid-template-columns:minmax(0,1fr) 660px;
@@ -123,19 +123,26 @@
     body.candle-dock #chart{position:sticky;top:12px;margin:0;max-height:calc(100vh - 24px);
       overflow-y:auto}
   }
-  #chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
-  /* Panel dibuka sebagai lapisan penuh layar; tinggi grafik diatur rasio viewBox. */
-  #chart .ctip{position:absolute;pointer-events:none;z-index:2;background:var(--panel2,#161c26);
+  .chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+  /* Perbesar: kartu grafik dipindah ke <dialog> tengah, latar diburamkan.
+     <dialog> native memberi Esc + backdrop gratis; lebar dikunci ke rasio viewBox
+     (720/420) supaya grafik mengisi layar tanpa ruang kosong atau gambar gepeng. */
+  #cm{border:1px solid var(--line);border-radius:12px;padding:0;background:var(--panel)}
+  #cm::backdrop{background:#05070bb3;backdrop-filter:blur(7px)}
+  #cm .chart{margin:0;border:0;border-radius:12px;padding:12px 14px}
+  #cm .chart small{display:none}
+  #cm .chead{margin-bottom:10px}
+  .chart .ctip{position:absolute;pointer-events:none;z-index:2;background:var(--panel2,#161c26);
     border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:11px/1.5 var(--mono);
     color:var(--txt);white-space:nowrap;box-shadow:0 4px 14px #0006}
-  #chart .ctip b{font-weight:600}
-  #chart .ctip .k{color:var(--mut)}
-  #chart .chead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-  #chart .chead b{font:600 14px/1.3 var(--mono)}
-  #chart .chead .meta2{color:var(--mut);font-size:12px}
-  #chart .cint{display:flex;gap:6px;margin-left:auto}
-  #chart .cint button{padding:4px 12px;font-size:12px}
-  #chart .cint button[data-iv]{font-family:var(--mono)}
+  .chart .ctip b{font-weight:600}
+  .chart .ctip .k{color:var(--mut)}
+  .chart .chead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .chart .chead b{font:600 14px/1.3 var(--mono)}
+  .chart .chead .meta2{color:var(--mut);font-size:12px}
+  .chart .cint{display:flex;gap:6px;margin-left:auto}
+  .chart .cint button{padding:4px 12px;font-size:12px}
+  .chart .cint button[data-iv]{font-family:var(--mono)}
   td.sym a{cursor:pointer;border-bottom:1px dotted #3f4c5c;text-decoration:none}
   td.sym a:hover{color:var(--acc);border-bottom-color:var(--acc)}
   th:focus-visible,button:focus-visible,td.sym a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
@@ -226,6 +233,7 @@
           <button data-iv="4h" aria-pressed="true">4 jam</button>
           <button data-iv="1d" aria-pressed="false">1 hari</button>
         </span>
+        <button id="c-max" aria-label="perbesar grafik">perbesar</button>
         <button id="c-close" aria-label="tutup grafik">tutup</button>
       </div>
       <div class="cwrap">
@@ -236,6 +244,8 @@
     </div>
   </section>
   </div><!-- /.split -->
+
+  <dialog id="cm" aria-label="grafik diperbesar"></dialog>
 
   <details id="rej-wrap">
     <summary id="rej-h">APR tinggi tapi gagal gate</summary>
@@ -574,9 +584,9 @@ async function loadCandles(sym, iv) {
   document.getElementById("c-meta").textContent = "memuat…";
   document.getElementById("c-svg").innerHTML = "";
   document.getElementById("c-note").textContent = "";
-  document.querySelectorAll("#chart .cint button").forEach(b =>
+  document.querySelectorAll(".chart .cint button").forEach(b =>
     b.classList.toggle("on", b.dataset.iv === iv));
-  document.querySelectorAll("#chart .cint button").forEach(b =>
+  document.querySelectorAll(".chart .cint button").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.iv === iv)));
   // Cek dulu: radar sudah tahu kalau simbol ini tidak punya pasar spot. Tanpa
   // cek ini, browser hanya dapat "Failed to fetch" — pesan yang tidak menjelaskan apa pun.
@@ -589,7 +599,8 @@ async function loadCandles(sym, iv) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     const k = await r.json();
     if (!k.length) throw new Error("data kosong");
-    drawCandles(k, sym, iv);
+    cK = k;
+    drawCandles(k, sym, iv, 420);
   } catch (e) {
     gagalCandle(sym, String(e.message || e));
   }
@@ -603,10 +614,21 @@ function gagalCandle(sym, sebab) {
   document.getElementById("c-note").textContent = "Carry butuh dua kaki. Tanpa pasar spot, koin ini tidak bisa dipakai walau APR-nya tinggi.";
 }
 
-function drawCandles(k, sym, iv) {
+let cK = null;   // klines terakhir: modal perbesar butuh gambar ulang dengan tinggi berbeda
+// Ukuran modal dihitung sekali: lebar dari layar, tinggi dari lebar (maks 85% lebar).
+// Keduanya diturunkan bersama supaya SVG tidak gepeng dan tidak ada ruang kosong.
+function ukuranModal() {
+  const w = Math.min(innerWidth * 0.94, 1300);
+  // Batas tinggi sengaja longgar (1,2x lebar): candle lebih mudah dibaca memanjang
+  // ke bawah daripada melebar, dan ini satu-satunya tempat yang memang minta besar.
+  const h = Math.min(innerHeight * 0.82, w * 1.2);
+  return { wpx: Math.round(w), H: Math.round(720 * h / w) };
+}
+
+function drawCandles(k, sym, iv, Hin) {
   // Rasio viewBox menentukan tinggi grafik di layar: 720x260 (2,77:1) jadi cuma
   // 123px di HP 390px. 720x420 (1,71:1) memberi ~228px di HP, tetap nyaman di desktop.
-  const W = 720, H = 420, ml = 8, mr = 62, mt = 10, mb = 22;
+  const W = 720, H = Hin || 420, ml = 8, mr = 62, mt = 10, mb = 22;
   const o = k.map(x => +x[1]), h = k.map(x => +x[2]), l = k.map(x => +x[3]), c = k.map(x => +x[4]);
   const lo = Math.min(...l), hi = Math.max(...h), sp = (hi - lo) || 1;
   const X = i => ml + (i + 0.5) / k.length * (W - ml - mr);
@@ -640,7 +662,11 @@ function drawCandles(k, sym, iv) {
   });
   const chg = (c[c.length - 1] / o[0] - 1) * 100;
   const lastY = Y(c[c.length - 1]).toFixed(1);
-  document.getElementById("c-svg").innerHTML = grid + tx + body +
+  const svgEl = document.getElementById("c-svg");
+  // viewBox harus ditulis ulang setiap gambar: SVG memakai aspect-ratio dari viewBox,
+  // jadi mengubah H tanpa ini tidak mengubah tinggi di layar (bug modal HP 189px).
+  svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svgEl.innerHTML = grid + tx + body +
     `<line x1="${ml}" x2="${W - mr}" y1="${lastY}" y2="${lastY}" stroke="var(--warn)" stroke-dasharray="3 3" opacity=".7"/>` +
     // lapisan crosshair: dibuat sekali, digerakkan tanpa menggambar ulang candle
     `<g id="c-cross" opacity="0" pointer-events="none">` +
@@ -680,11 +706,36 @@ document.getElementById("rows").onkeydown = e => {
   const a = e.target.closest("a[data-sym]");
   if (a) { e.preventDefault(); loadCandles(a.dataset.sym, cIv); }
 };
-document.querySelectorAll("#chart .cint button").forEach(b =>
+document.querySelectorAll(".chart .cint button").forEach(b =>
   b.onclick = () => { if (cSym) loadCandles(cSym, b.dataset.iv); });
 document.getElementById("c-close").onclick = tutupCandle;
-window.addEventListener("keydown", e => { if (e.key === "Escape" && cSym) tutupCandle(); });
+// Perbesar: kartu grafik DIPINDAH ke <dialog> tengah, bukan digandakan — satu sumber
+// markup, jadi selang/benang silang/denyut tetap sama. Tombol berganti jadi "perkecil".
+const cm = document.getElementById("cm");
+let cRumah = null;
+document.getElementById("c-max").onclick = () => {
+  const card = document.querySelector("#chart .chart");
+  if (!card) return;
+  if (cm.open) { cm.close(); return; }
+  cRumah = card.parentNode;
+  cm.appendChild(card);
+  const u = ukuranModal();
+  cm.style.width = u.wpx + "px";
+  cm.showModal();
+  document.getElementById("c-max").textContent = "perkecil";
+  sorok();
+  if (cK) drawCandles(cK, cSym, cIv, u.H);   // gambar ulang sesuai ruang modal
+};
+cm.addEventListener("close", () => {
+  if (cRumah) { cRumah.appendChild(document.querySelector("#cm .chart")); cRumah = null; }
+  document.getElementById("c-max").textContent = "perbesar";
+  sorok();
+  if (cK && cSym) drawCandles(cK, cSym, cIv, 420);      // balik ke ukuran dock
+});
+cm.addEventListener("click", ev => { if (ev.target === cm) cm.close(); });
+window.addEventListener("keydown", e => { if (e.key === "Escape" && cSym && cm.open) cm.close(); });
 function tutupCandle() {
+  if (cm.open) cm.close();
   document.getElementById("chart").hidden = true;
   document.body.classList.remove("candle-dock");
   cSym = null; cGeom = null;
