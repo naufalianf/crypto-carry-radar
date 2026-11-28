@@ -112,8 +112,21 @@
   .chart small{color:var(--mut);font-size:12px}
   /* panel candle: baris kontrol di atas grafik */
   #chart{margin:14px 0 0}
+  /* Buka sebagai lapisan penuh layar: klik simbol = langsung pindah, tanpa gulir
+     panjang yang terasa seperti klik gagal. */
+  #chart:not([hidden]){
+    position:fixed;inset:0;z-index:50;margin:0;overflow-y:auto;
+    background:var(--bg);padding:12px 12px 24px;
+    animation:cmasuk .12s ease-out;
+  }
+  @keyframes cmasuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  body.chart-open{overflow:hidden}
+  @media (min-width:900px){
+    #chart:not([hidden]){padding:20px max(24px,calc((100vw - 900px)/2)) 40px}
+  }
   #chart .cwrap{position:relative}
   #chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+  /* Panel dibuka sebagai lapisan penuh layar; tinggi grafik diatur rasio viewBox. */
   #chart .ctip{position:absolute;pointer-events:none;z-index:2;background:var(--panel2,#161c26);
     border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:11px/1.5 var(--mono);
     color:var(--txt);white-space:nowrap;box-shadow:0 4px 14px #0006}
@@ -215,7 +228,7 @@
         <button id="c-close" aria-label="tutup grafik">tutup</button>
       </div>
       <div class="cwrap">
-        <svg id="c-svg" viewBox="0 0 720 260" role="img" aria-labelledby="c-sym c-meta"></svg>
+        <svg id="c-svg" viewBox="0 0 720 420" role="img" aria-labelledby="c-sym c-meta"></svg>
         <div id="c-tip" class="ctip" hidden></div>
       </div>
       <small id="c-note"></small>
@@ -547,11 +560,12 @@ const IV_LABEL = {"1h": "1 jam", "4h": "4 jam", "1d": "1 hari"};
 async function loadCandles(sym, iv) {
   cSym = sym; cIv = iv;
   const sec = document.getElementById("chart");
-  const baruDibuka = sec.hidden;
   sec.hidden = false;
-  // Panel ini di bawah tabel — di layar HP seringkali di bawah lipatan. Tanpa
-  // digulirkan, orang mengklik simbol dan melihat "tidak terjadi apa-apa".
-  if (baruDibuka) sec.scrollIntoView({ block: "start", behavior: "smooth" });
+  // Panel dibuka sebagai lapisan penuh layar: klik simbol = pindah halaman, bukan
+  // gulir 1368px yang terasa seperti tidak terjadi apa-apa. Riwayat browser diberi
+  // satu entri supaya tombol "back" di HP menutup grafik, tidak keluar situs.
+  document.body.classList.add("chart-open");
+  if (!history.state || history.state.chart !== sym) history.pushState({chart: sym}, "");
   document.getElementById("c-sym").textContent = sym;
   document.getElementById("c-meta").textContent = "memuat…";
   document.getElementById("c-svg").innerHTML = "";
@@ -586,7 +600,9 @@ function gagalCandle(sym, sebab) {
 }
 
 function drawCandles(k, sym, iv) {
-  const W = 720, H = 260, ml = 8, mr = 62, mt = 10, mb = 22;
+  // Rasio viewBox menentukan tinggi grafik di layar: 720x260 (2,77:1) jadi cuma
+  // 123px di HP 390px. 720x420 (1,71:1) memberi ~228px di HP, tetap nyaman di desktop.
+  const W = 720, H = 420, ml = 8, mr = 62, mt = 10, mb = 22;
   const o = k.map(x => +x[1]), h = k.map(x => +x[2]), l = k.map(x => +x[3]), c = k.map(x => +x[4]);
   const lo = Math.min(...l), hi = Math.max(...h), sp = (hi - lo) || 1;
   const X = i => ml + (i + 0.5) / k.length * (W - ml - mr);
@@ -663,9 +679,20 @@ document.getElementById("rows").onkeydown = e => {
 document.querySelectorAll("#chart .cint button").forEach(b =>
   b.onclick = () => { if (cSym) loadCandles(cSym, b.dataset.iv); });
 document.getElementById("c-close").onclick = () => {
-  document.getElementById("chart").hidden = true;
-  cSym = null;
+  // Kalau lapisan dibuka lewat pushState, tutup dengan back() supaya riwayat bersih;
+  // kalau tidak, cukup sembunyikan.
+  if (history.state && history.state.chart) history.back();
+  else tutupCandle();
 };
+window.addEventListener("popstate", () => { if (cSym) tutupCandle(); });
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape" && cSym) document.getElementById("c-close").click();
+});
+function tutupCandle() {
+  document.getElementById("chart").hidden = true;
+  document.body.classList.remove("chart-open");
+  cSym = null; cGeom = null;
+}
 
 // Crosshair + kotak OHLC. Tanpa ini orang tidak bisa membaca harga tepat di satu
 // candle — mata hanya bisa menebak dari label grid terdekat.
