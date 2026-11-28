@@ -110,21 +110,19 @@
   .chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
   .chart svg{width:100%;height:auto;display:block}
   .chart small{color:var(--mut);font-size:12px}
-  /* panel candle: baris kontrol di atas grafik */
+  /* Dua perilaku, satu markup:
+     - HP / layar sempit  -> panel tetap di bawah tabel (lompat instan, nol animasi)
+     - desktop >=1180px   -> panel menempel di kanan, tabel menyempit, tidak ada lompatan
+     Dulu panel dipaksa jadi popup penuh layar; itu bukan yang diminta. */
   #chart{margin:14px 0 0}
-  /* Buka sebagai lapisan penuh layar: klik simbol = langsung pindah, tanpa gulir
-     panjang yang terasa seperti klik gagal. */
-  #chart:not([hidden]){
-    position:fixed;inset:0;z-index:50;margin:0;overflow-y:auto;
-    background:var(--bg);padding:12px 12px 24px;
-    animation:cmasuk .12s ease-out;
-  }
-  @keyframes cmasuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  body.chart-open{overflow:hidden}
-  @media (min-width:900px){
-    #chart:not([hidden]){padding:20px max(24px,calc((100vw - 900px)/2)) 40px}
-  }
   #chart .cwrap{position:relative}
+  @media (min-width:1180px){
+    .wrap{max-width:none}
+    body.candle-dock .split{display:grid;grid-template-columns:minmax(0,1fr) 660px;
+      gap:16px;align-items:start}
+    body.candle-dock #chart{position:sticky;top:12px;margin:0;max-height:calc(100vh - 24px);
+      overflow-y:auto}
+  }
   #chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
   /* Panel dibuka sebagai lapisan penuh layar; tinggi grafik diatur rasio viewBox. */
   #chart .ctip{position:absolute;pointer-events:none;z-index:2;background:var(--panel2,#161c26);
@@ -191,6 +189,8 @@
     <button id="btn-scan" style="margin-left:auto">muat ulang</button>
   </div>
 
+  <div class="split">
+  <div class="tleft">
   <div class="tscroll">
   <table>
     <thead>
@@ -214,6 +214,7 @@
   </table>
   </div>
   <div class="more" id="more"></div>
+  </div><!-- /.tleft -->
 
   <section id="chart" hidden>
     <div class="chart">
@@ -234,6 +235,7 @@
       <small id="c-note"></small>
     </div>
   </section>
+  </div><!-- /.split -->
 
   <details id="rej-wrap">
     <summary id="rej-h">APR tinggi tapi gagal gate</summary>
@@ -560,12 +562,14 @@ const IV_LABEL = {"1h": "1 jam", "4h": "4 jam", "1d": "1 hari"};
 async function loadCandles(sym, iv) {
   cSym = sym; cIv = iv;
   const sec = document.getElementById("chart");
+  const baruDibuka = sec.hidden;
   sec.hidden = false;
-  // Panel dibuka sebagai lapisan penuh layar: klik simbol = pindah halaman, bukan
-  // gulir 1368px yang terasa seperti tidak terjadi apa-apa. Riwayat browser diberi
-  // satu entri supaya tombol "back" di HP menutup grafik, tidak keluar situs.
-  document.body.classList.add("chart-open");
-  if (!history.state || history.state.chart !== sym) history.pushState({chart: sym}, "");
+  // Desktop lebar: panel menempel di kanan (CSS .candle-dock), tabel menyempit di kiri
+  // — tidak ada lompatan sama sekali. Layar sempit: panel ada di bawah, jadi lompat
+  // INSTAN (behavior:"auto") bukan gulir halus 1,2 detik yang terasa seperti klik gagal.
+  const dock = window.matchMedia("(min-width:1180px)").matches;
+  document.body.classList.toggle("candle-dock", dock);
+  if (!dock && baruDibuka) sec.scrollIntoView({block: "start", behavior: "auto"});
   document.getElementById("c-sym").textContent = sym;
   document.getElementById("c-meta").textContent = "memuat…";
   document.getElementById("c-svg").innerHTML = "";
@@ -678,19 +682,11 @@ document.getElementById("rows").onkeydown = e => {
 };
 document.querySelectorAll("#chart .cint button").forEach(b =>
   b.onclick = () => { if (cSym) loadCandles(cSym, b.dataset.iv); });
-document.getElementById("c-close").onclick = () => {
-  // Kalau lapisan dibuka lewat pushState, tutup dengan back() supaya riwayat bersih;
-  // kalau tidak, cukup sembunyikan.
-  if (history.state && history.state.chart) history.back();
-  else tutupCandle();
-};
-window.addEventListener("popstate", () => { if (cSym) tutupCandle(); });
-window.addEventListener("keydown", e => {
-  if (e.key === "Escape" && cSym) document.getElementById("c-close").click();
-});
+document.getElementById("c-close").onclick = tutupCandle;
+window.addEventListener("keydown", e => { if (e.key === "Escape" && cSym) tutupCandle(); });
 function tutupCandle() {
   document.getElementById("chart").hidden = true;
-  document.body.classList.remove("chart-open");
+  document.body.classList.remove("candle-dock");
   cSym = null; cGeom = null;
 }
 
