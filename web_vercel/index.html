@@ -143,6 +143,13 @@
   .chart .cint{display:flex;gap:6px;margin-left:auto}
   .chart .cint button{padding:4px 12px;font-size:12px}
   .chart .cint button[data-iv]{font-family:var(--mono)}
+  /* Tombol ikon di pojok kanan atas: lepas dari deret selang supaya tidak terbaca
+     sebagai bagian keterangan waktu. 30px = target sentuh tetap nyaman di HP. */
+  .chart .cicon{display:flex;gap:6px;flex:0 0 auto}
+  .chart .cicon button{width:30px;height:30px;padding:0;display:grid;place-items:center;
+    border-radius:8px;color:var(--mut)}
+  .chart .cicon button:hover{color:var(--txt);border-color:#33404f}
+  .chart .cicon svg{pointer-events:none}
   td.sym a{cursor:pointer;border-bottom:1px dotted #3f4c5c;text-decoration:none}
   td.sym a:hover{color:var(--acc);border-bottom-color:var(--acc)}
   th:focus-visible,button:focus-visible,td.sym a:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
@@ -233,8 +240,20 @@
           <button data-iv="4h" aria-pressed="true">4 jam</button>
           <button data-iv="1d" aria-pressed="false">1 hari</button>
         </span>
-        <button id="c-max" aria-label="perbesar grafik">perbesar</button>
-        <button id="c-close" aria-label="tutup grafik">tutup</button>
+        <span class="cicon">
+          <button id="c-max" aria-label="perbesar grafik" title="perbesar">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/>
+            </svg>
+          </button>
+          <button id="c-close" aria-label="tutup grafik" title="tutup">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </span>
       </div>
       <div class="cwrap">
         <svg id="c-svg" viewBox="0 0 720 420" role="img" aria-labelledby="c-sym c-meta"></svg>
@@ -711,6 +730,15 @@ document.querySelectorAll(".chart .cint button").forEach(b =>
 document.getElementById("c-close").onclick = tutupCandle;
 // Perbesar: kartu grafik DIPINDAH ke <dialog> tengah, bukan digandakan — satu sumber
 // markup, jadi selang/benang silang/denyut tetap sama. Tombol berganti jadi "perkecil".
+const IKON = {
+  buka:  '<path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/>',                                  // panah keluar
+  tutup: '<path d="M9 4v5H4M15 20v-5h5M15 4v5h5M9 20v-5H4"/>',                                 // panah masuk
+};
+function setIkon(btn, jenis, label) {
+  btn.querySelector("svg").innerHTML = IKON[jenis];
+  btn.setAttribute("aria-label", label);
+  btn.title = label;
+}
 const cm = document.getElementById("cm");
 let cRumah = null;
 document.getElementById("c-max").onclick = () => {
@@ -722,13 +750,13 @@ document.getElementById("c-max").onclick = () => {
   const u = ukuranModal();
   cm.style.width = u.wpx + "px";
   cm.showModal();
-  document.getElementById("c-max").textContent = "perkecil";
+  setIkon(document.getElementById("c-max"), "tutup", "perkecil grafik");
   sorok();
   if (cK) drawCandles(cK, cSym, cIv, u.H);   // gambar ulang sesuai ruang modal
 };
 cm.addEventListener("close", () => {
   if (cRumah) { cRumah.appendChild(document.querySelector("#cm .chart")); cRumah = null; }
-  document.getElementById("c-max").textContent = "perbesar";
+  setIkon(document.getElementById("c-max"), "buka", "perbesar grafik");
   sorok();
   if (cK && cSym) drawCandles(cK, cSym, cIv, 420);      // balik ke ukuran dock
 });
