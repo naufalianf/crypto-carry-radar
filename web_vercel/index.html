@@ -117,6 +117,25 @@
      - HP / layar sempit  -> panel tetap di bawah tabel (lompat instan, nol animasi)
      - desktop >=1180px   -> panel menempel di kanan, tabel menyempit, tidak ada lompatan
      Dulu panel dipaksa jadi popup penuh layar; itu bukan yang diminta. */
+  /* Kartu mode risiko: perbandingan 3 level. Yang aktif ditandai, bukan bisa diklik —
+     mengubah risiko dari browser berarti token tulis hidup di browser. */
+  .modewrap{margin:16px 0 0}
+  .modehead{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:10px;font-size:13px}
+  .modeaktif{color:var(--mut);font-size:12px}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  .mcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0d1117}
+  .mcard.on{border-color:#3ddc9744;background:#0f1a15}
+  .mtop{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .mbadge{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--acc);
+    border:1px solid #3ddc9744;border-radius:20px;padding:1px 7px}
+  .mlev{margin:4px 0 8px;font-size:12px;color:var(--mut)}
+  .mlev b{font-family:var(--mono);font-size:16px;color:var(--txt)}
+  .mcard dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:12px}
+  .mcard dt{color:var(--mut)}
+  .mcard dd{margin:0;text-align:right;font-family:var(--mono)}
+  .mnote,.mnote2{margin-top:10px;font-size:12px;color:var(--mut);line-height:1.55}
+  .mnote2 code{font-family:var(--mono);font-size:11px;color:var(--txt)}
+
   #chart{margin:14px 0 0}
   .chart .cwrap{position:relative}
   @media (min-width:1180px){
@@ -494,6 +513,7 @@ function renderPaper(p) {
     card("7 hari", p.pnl.d7, jendela("d7", p.limits.mingguan, 7)) +
     card("30 hari", p.pnl.d30, jendela("d30", p.limits.bulanan, 30)) + "</div>";
   html += curveSvg(p);
+  html += renderMode(p);
   if ((p.positions || []).length) {
     html += '<div class="tscroll"><table class="ptable"><tr><th>simbol</th><th>umur (hari)</th><th>APR masuk</th>' +
       "<th>funding</th><th>basis geser</th><th>net</th></tr>" +
@@ -515,6 +535,41 @@ function renderPaper(p) {
     "dan baru impas setelah funding menutupnya. " + (p.notional ? "Nominal " + p.notional + "$ per posisi (maks " + (p.max_pos || "—") + " posisi), " : "") + "modal buku " + m + "$.</div>";
   document.getElementById("paper-body").innerHTML = html;
   sec.hidden = false;
+}
+
+// Mode risiko: dashboard hanya MENAMPILKAN. Bot membaca risk_profile.json di server,
+// dan web tidak punya jalur tulis ke sana — kalau punya, token tulis hidup di browser
+// dan siapa pun yang buka devtools bisa menyuruh bot beli. Jadi kartu ini untuk
+// membandingkan level, dan tombolnya membuka penjelasan cara mengganti, bukan mengganti.
+function renderMode(p) {
+  const pr = p && p.profil;
+  if (!pr || !Array.isArray(pr.semua) || !pr.semua.length) return "";
+  const aktif = pr.aktif;
+  const kartu = pr.semua.map(l => {
+    const ini = l.nama === aktif;
+    return `<div class="mcard${ini ? " on" : ""}">
+      <div class="mtop"><b>${esc(l.label)}</b>${ini ? '<span class="mbadge">aktif</span>' : ""}</div>
+      <div class="mlev"><b>${l.leverage}x</b> leverage</div>
+      <dl>
+        <dt>posisi muat</dt><dd>${l.posisi_efektif} dari ${l.max_pos}</dd>
+        <dt>modal/posisi</dt><dd>$${Math.round(l.modal_per_posisi)}</dd>
+        <dt>notional maks</dt><dd>$${Math.round(l.notional_maks)}</dd>
+        <dt>likuidasi</dt><dd>+${l.jarak_likuidasi_pct}%</dd>
+      </dl>
+    </div>`;
+  }).join("");
+  return `<div class="modewrap">
+    <div class="modehead"><b>Mode risiko</b>
+      <span class="modeaktif">bot jalan di <b>${esc(pr.label)}</b> (${esc((pr.leverage || 1) + "x")}, maks ${pr.max_pos_efektif} posisi terbuka)</span>
+    </div>
+    <div class="mgrid">${kartu}</div>
+    <div class="mnote">Level lebih tinggi <b>tidak</b> menaikkan batas rugi: kill switch tetap
+      1% harian / 2% mingguan / 3% bulanan di semua level. Yang berubah hanya efisiensi margin
+      — dan risiko likuidasi kaki perp, karena margin perp terpisah dari spot.</div>
+    <div class="mnote2">Mengganti mode: ubah <code>"aktif"</code> di
+      <code>risk_profile.json</code> di server, bot memakai level itu pada tick berikutnya
+      (tanpa restart). Dashboard sengaja tidak bisa menulis.</div>
+  </div>`;
 }
 
 async function loadPaper() {

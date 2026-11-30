@@ -1,0 +1,15 @@
+{
+  "aktif": "aman",
+  "_catatan": [
+    "Ini satu-satunya tempat memilih mode risiko. Bot membaca file ini tiap tick.",
+    "Nilai 'aktif' yang boleh: aman / sedang / agresif.",
+    "File rusak atau nama tak dikenal -> bot jatuh ke 'aman' (fail closed), bukan ikut agresif.",
+    "Dashboard hanya MENAMPILKAN. Kalau web bisa menulis ke sini, token tulis harus ada di browser",
+    "dan siapa pun yang buka devtools bisa menyuruh bot beli — itu sebabnya tidak dibuat."
+  ],
+  "level": {
+    "aman":    { "leverage": 1, "max_pos": 3, "label": "Aman" },
+    "sedang":  { "leverage": 2, "max_pos": 3, "label": "Sedang" },
+    "agresif": { "leverage": 3, "max_pos": 3, "label": "Agresif" }
+  }
+}

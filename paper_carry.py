@@ -37,6 +37,7 @@ from radar import FAPI, get
 import radar
 import execution
 import risk
+import risk_profile
 
 # Eksekusi nyata (opt-in, hanya testnet): None = paper murni. Diisi oleh `--testnet`.
 EXCHANGE = None
@@ -55,8 +56,25 @@ MAX_EXEC_POS = int(os.environ.get("MAX_EXEC_POS", 1))  # tahap uji: 1 posisi nya
 ENTRY_APR = 4.0      # ambang masuk: hanya level yang benar-benar bisa di-carry (punya pasar spot)
 EXIT_APR = 2.0
 MAX_DAYS = 60
-if not (NOTIONAL <= risk.batas_notional(MODAL_BUKU) and NOTIONAL * MAX_POS <= MODAL_BUKU):
-    raise SystemExit("plafon notional dilanggar: NOTIONAL/MAX_POS tidak sesuai risk.py")  # bukan assert: tetap jalan di python -O
+
+
+def baca_profil():
+    """(nama, profil) dari risk_profile.json — dibaca ulang tiap tick, bukan saat import.
+
+    Sengaja tiap tick: Ian bisa mengubah mode lewat satu file tanpa restart daemon,
+    dan kalau file rusak/hilang bot jatuh ke 'aman' (fail closed), bukan ikut agresif.
+    """
+    nama, p, catatan = risk_profile.muat()
+    if catatan:
+        print(f"[profil] {catatan}")
+    return nama, p
+
+
+_PROFIL_AWAL = baca_profil()
+if not (NOTIONAL <= risk.batas_notional(MODAL_BUKU) and NOTIONAL * _PROFIL_AWAL[1]["max_pos"] <= MODAL_BUKU):
+    raise SystemExit("plafon notional dilanggar: NOTIONAL/max_pos tidak sesuai risk.py")  # bukan assert: tetap jalan di python -O
+# MAX_POS = plafon keras; batas efektif per tick dipotong lagi oleh profil (lihat tick).
+MAX_POS_HARDE = MAX_POS
 CACHE = os.path.join(HERE, "data")
 LOCK_STALE_S = 600
 TRADES_HEADER = ["simbol", "masuk", "keluar", "hari", "apr_masuk_pct", "apr_keluar_pct",
@@ -317,6 +335,24 @@ def tick(now=None):
         return st
 
 
+def batas_pos():
+    """(nama_profil, profil, max_pos) — satu sumber untuk tick dan export.
+
+    max_pos = posisi yang benar-benar muat di modal pada leverage profil ini,
+    dipotong plafon keras MAX_POS_HARDE. Di 'aman' 1x: 3000/(600+600) = 2 posisi.
+    """
+    nama, profil = baca_profil()
+    muat = risk_profile.posisi_efektif(MODAL_BUKU, profil["leverage"], NOTIONAL, MAX_POS_HARDE)
+    return nama, profil, min(muat, MAX_POS_HARDE)
+
+
+def _profil_ringkas():
+    """Profil yang sedang aktif + ringkasan semua level, dihitung Python (bukan JS)."""
+    nama, p, _ = risk_profile.muat()
+    return {"aktif": nama, "leverage": p["leverage"], "label": p["label"],
+            "semua": risk_profile.ringkas(MODAL_BUKU, NOTIONAL)}
+
+
 def export_web(st, now):
     """Ringkasan kecil untuk dashboard (tanpa harga mentah / detail internal)."""
     d1, d7, d30 = perubahan_pnl(st, now, total_pnl(st))
@@ -334,6 +370,9 @@ def export_web(st, now):
         "notional": NOTIONAL,
         "max_pos": MAX_POS,
         "max_exec_pos": MAX_EXEC_POS,
+        # Profil risiko dihitung DI SINI, bukan di JS: dashboard cuma menampilkan.
+        # max_pos_efektif = yang benar-benar dipakai bot tick ini (bisa < max_pos).
+        "profil": dict(_profil_ringkas(), max_pos_efektif=batas_pos()[2]),
         "limits": {"harian": risk.KILL_SWITCH_HARIAN_PCT, "mingguan": risk.KILL_SWITCH_MINGGUAN_PCT,
                    "bulanan": risk.KILL_SWITCH_BULANAN_PCT},
         "halt": ({"level": h["level"], "sejak": h.get("sejak", "")} if h else None),
@@ -473,8 +512,9 @@ def _tick(now):
     for c in st["closed"]:
         terakhir_tutup[c["symbol"]] = ts_tutup(c)
     dibuka = 0
+    nama_profil, profil, max_pos = batas_pos()
     for r in kandidat:
-        if len(st["positions"]) >= MAX_POS or dibuka >= risk.MAX_ENTRY_PER_TICK:
+        if len(st["positions"]) >= max_pos or dibuka >= risk.MAX_ENTRY_PER_TICK:
             break
         sym = r["symbol"]
         if sym in st["positions"]:

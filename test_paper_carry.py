@@ -82,9 +82,31 @@ class TestEntry(Base):
         self.radar([row("A", 10), row("B", 9), row("C", 8), row("D", 50, has_spot=False)], T0)
         st = self.tick(T0)
         self.assertEqual(sorted(st["positions"]), ["A", "B"], "maks 2 posisi baru per tick, D tanpa spot")
+        # Tick kedua TIDAK menambah C: pada profil 'aman' (1x) modal 3000 hanya muat
+        # 3000/(600+600) = 2 posisi. Dulu kode membuka 3 x 600 = 1800 spot + 1800 margin
+        # = 3600 dari modal 3000, artinya menahan posisi yang tidak ada dananya.
         self.radar([row("A", 10), row("B", 9), row("C", 8)], T0 + 4 * H)
         st = self.tick(T0 + 4 * H)
-        self.assertEqual(sorted(st["positions"]), ["A", "B", "C"])
+        self.assertEqual(sorted(st["positions"]), ["A", "B"], "modal cuma muat 2 posisi di 1x")
+
+    def test_profil_agresif_membuka_posisi_ketiga(self):
+        """Leverage 3x menghemat margin -> posisi ketiga muat di modal yang sama."""
+        import risk_profile
+        lama = risk_profile.BERKAS
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"aktif": "agresif"}, f)
+            risk_profile.BERKAS = f.name
+        try:
+            self.radar([row("A", 10), row("B", 9), row("C", 8)], T0)
+            st = self.tick(T0)
+            self.assertEqual(sorted(st["positions"]), ["A", "B"], "rate limit tetap 2 per tick")
+            self.radar([row("A", 10), row("B", 9), row("C", 8)], T0 + 4 * H)
+            st = self.tick(T0 + 4 * H)
+            self.assertEqual(sorted(st["positions"]), ["A", "B", "C"],
+                             "3x = 1800+600 = 2400 modal, C muat")
+        finally:
+            risk_profile.BERKAS = lama
+            os.unlink(f.name)
 
     def test_snapshot_basi_tidak_buka_posisi(self):
         self.radar([row("A", 10)], T0, umur_jam=10)
