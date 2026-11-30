@@ -64,7 +64,14 @@
   details .rej{margin-top:8px}
   .pos{color:var(--acc)} .neg{color:var(--bad)} .mid{color:var(--warn)} b.warn{color:var(--warn)}
   .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;
-    border:1px solid #2f3b4a;color:#b9c4d0;background:#161c25}
+    border:1px solid #2f3b4a;color:#b9c4d0;background:#161c25;
+    cursor:default;user-select:none}   /* status, bukan tombol: jangan beri affordance klik */
+  /* Bulatan kecil = penanda status, bukan huruf pertama — 'pantau'/'lolos' sekilas
+     terbaca seperti tombol pill yang bisa ditekan. */
+  .pill::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+    margin-right:5px;vertical-align:1px;background:#5b6675}
+  .pill.nospot::before{background:var(--bad)}
+  .pill.hot::before{background:var(--acc)}
   .pill.nospot{color:var(--bad);border-color:rgba(255,138,138,.4);background:rgba(255,138,138,.07)}
   .pill.hot{color:var(--acc);border-color:rgba(61,220,151,.4);background:rgba(61,220,151,.08)}
   .rej{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2px 14px}
@@ -243,7 +250,7 @@
         <th data-k="carry_cost_pct" class="hide-sm" title="Fee masuk+keluar + menyeberang spread di dua kaki">biaya<span class="arrow"></span></th>
         <th data-k="breakeven_days" title="Hari yang dibutuhkan funding untuk menutup biaya">balik modal<span class="arrow"></span></th>
         <th data-k="depth_usd" class="hide-sm" title="Kedalaman orderbook 20 level">kapasitas<span class="arrow"></span></th>
-        <th data-k="status">status<span class="arrow"></span></th>
+        <th data-k="status" title="Penanda, bukan tombol: 'lolos' = semua gate aman (kandidat), 'pantau' = lolos sebagian, 'tanpa spot' = tak ada pasar spot untuk kaki beli">status<span class="arrow"></span></th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
