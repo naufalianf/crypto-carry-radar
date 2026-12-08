@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05 23:43 UTC",
+ "generated_at": "2026-12-08 04:44 UTC",
  "curve": [
   [
    1795509164,
@@ -318,8 +318,16 @@
    -7.06
   ],
   [
-   1796514204,
-   -7.06
+   1796615982,
+   -4.74
+  ],
+  [
+   1796705081,
+   -5.62
+  ],
+  [
+   1796705081,
+   -5.62
   ]
  ],
  "started_ms": 1795470995369,
@@ -327,6 +335,50 @@
  "notional": 600.0,
  "max_pos": 3,
  "max_exec_pos": 1,
+ "profil": {
+  "aktif": "aman",
+  "leverage": 1,
+  "label": "Aman",
+  "semua": [
+   {
+    "nama": "aman",
+    "label": "Aman",
+    "leverage": 1,
+    "max_pos": 3,
+    "posisi_efektif": 2,
+    "margin_per_posisi": 600.0,
+    "modal_per_posisi": 1200.0,
+    "notional_maks": 1200.0,
+    "jarak_likuidasi_pct": 99.0,
+    "liq_min_pct": 60.0
+   },
+   {
+    "nama": "sedang",
+    "label": "Sedang",
+    "leverage": 2,
+    "max_pos": 3,
+    "posisi_efektif": 3,
+    "margin_per_posisi": 300.0,
+    "modal_per_posisi": 900.0,
+    "notional_maks": 1800.0,
+    "jarak_likuidasi_pct": 49.3,
+    "liq_min_pct": 38.0
+   },
+   {
+    "nama": "agresif",
+    "label": "Agresif",
+    "leverage": 3,
+    "max_pos": 3,
+    "posisi_efektif": 3,
+    "margin_per_posisi": 200.0,
+    "modal_per_posisi": 800.0,
+    "notional_maks": 1800.0,
+    "jarak_likuidasi_pct": 32.7,
+    "liq_min_pct": 26.0
+   }
+  ],
+  "max_pos_efektif": 2
+ },
  "limits": {
   "harian": 1.0,
   "mingguan": 2.0,
@@ -334,40 +386,40 @@
  },
  "halt": null,
  "pnl": {
-  "terbuka": -4.32,
-  "total": -7.06,
-  "d1": 2.58,
-  "d7": -0.05,
-  "d30": -7.06
+  "terbuka": -2.88,
+  "total": -5.62,
+  "d1": -0.88,
+  "d7": 1.59,
+  "d30": -5.62
  },
  "positions": [
   {
    "symbol": "ZECUSDT",
-   "hari": 12.07,
+   "hari": 14.28,
    "apr_entry": 5.45,
-   "funding_pct": 0.188,
-   "basis_geser_pct": 0.033,
-   "net_pct": -0.15,
+   "funding_pct": 0.234,
+   "basis_geser_pct": -0.0,
+   "net_pct": -0.069,
    "notional": 1000.0,
    "lama": true
   },
   {
    "symbol": "OPGUSDT",
-   "hari": 10.66,
+   "hari": 12.87,
    "apr_entry": 5.48,
-   "funding_pct": 0.312,
-   "basis_geser_pct": 0.128,
-   "net_pct": -0.246,
+   "funding_pct": 0.382,
+   "basis_geser_pct": 0.045,
+   "net_pct": -0.123,
    "notional": 600.0,
    "lama": false
   },
   {
    "symbol": "BTCUSDT",
-   "hari": 4.83,
+   "hari": 7.04,
    "apr_entry": 6.24,
-   "funding_pct": 0.06,
-   "basis_geser_pct": -0.023,
-   "net_pct": -0.224,
+   "funding_pct": 0.054,
+   "basis_geser_pct": -0.004,
+   "net_pct": -0.243,
    "notional": 600.0,
    "lama": false
   }
