@@ -6,7 +6,10 @@
 # shell pemanggil yang command line-nya memuat teks yang sama.
 set -u
 cd "$(dirname "$0")" || exit 1
-PY=/tmp/vlog/bin/python
+PY=/opt/hermes/.venv/bin/python3
+# ponytail: sebelumnya /tmp/vlog/bin/python — venv /tmp terhapus tiap reboot VPS.
+# Semua modul (kirim.py, surat.py, bot crypto) ternyata stdlib murni / tercakup di venv hermes.
+# Kalau nanti butuh openpyxl/dll, buat venv permanen di /opt/data/tools/venv lalu update baris ini.
 NAMES=(paper_carry scan_and_push watchdog supervisor)
 LOGS=(paper_carry_daemon.log radar_cron.log watchdog_daemon.log supervisor.log)
 # TESTNET=1 menyalakan paper_carry dengan --testnet: order demo nyata 600/posisi, maks 3.
