@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 05:20 UTC",
+ "generated_at": "2026-12-08 05:30 UTC",
  "curve": [
   [
    1795509164,
@@ -330,8 +330,12 @@
    -5.35
   ],
   [
-   1796707211,
-   -5.35
+   1796707836,
+   -5.03
+  ],
+  [
+   1796707836,
+   -5.03
   ]
  ],
  "started_ms": 1795470995369,
@@ -390,11 +394,11 @@
  },
  "halt": null,
  "pnl": {
-  "terbuka": -2.61,
-  "total": -5.35,
-  "d1": -0.61,
-  "d7": 1.86,
-  "d30": -5.35
+  "terbuka": -2.29,
+  "total": -5.03,
+  "d1": -0.29,
+  "d7": 2.18,
+  "d30": -5.03
  },
  "positions": [
   {
@@ -402,8 +406,8 @@
    "hari": 14.31,
    "apr_entry": 5.45,
    "funding_pct": 0.234,
-   "basis_geser_pct": -0.034,
-   "net_pct": -0.035,
+   "basis_geser_pct": -0.035,
+   "net_pct": -0.034,
    "notional": 1000.0,
    "lama": true
   },
@@ -412,8 +416,8 @@
    "hari": 12.9,
    "apr_entry": 5.48,
    "funding_pct": 0.382,
-   "basis_geser_pct": 0.091,
-   "net_pct": -0.156,
+   "basis_geser_pct": 0.006,
+   "net_pct": -0.095,
    "notional": 600.0,
    "lama": false
   },
@@ -422,8 +426,8 @@
    "hari": 7.07,
    "apr_entry": 6.24,
    "funding_pct": 0.054,
-   "basis_geser_pct": -0.033,
-   "net_pct": -0.22,
+   "basis_geser_pct": -0.021,
+   "net_pct": -0.23,
    "notional": 600.0,
    "lama": false
   }
