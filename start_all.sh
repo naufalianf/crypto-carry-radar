@@ -21,12 +21,14 @@ EXTRA_paper_carry=""
 export MAX_EXEC_POS="${MAX_EXEC_POS:-1}"
 export BINANCE_MODE="${BINANCE_MODE:-testnet}"
 
-pola() { echo "^${PY} ${1}\.py --loop"; }
+pola() { echo "^${PY} ${1}\\.py --loop"; }
+pola_dash() { echo "^${PY} web/server\\.py"; }
 
 if [ "${1:-}" = "stop" ]; then
   for n in "${NAMES[@]}"; do
     if pkill -f "$(pola "$n")"; then echo "stop  $n"; else echo "mati  $n"; fi
   done
+  if pkill -f "$(pola_dash)"; then echo "stop  dashboard"; else echo "mati  dashboard"; fi
   exit 0
 fi
 
@@ -63,3 +65,16 @@ for i in "${!NAMES[@]}"; do
     echo "GAGAL $n, cek $log"
   fi
 done
+
+# Dashboard radar + paper carry (web/server.py, port 8787, hanya 127.0.0.1).
+if pgrep -f "$(pola_dash)" >/dev/null; then
+  echo "hidup dashboard (dilewati)"
+else
+  nohup "$PY" web/server.py >> dashboard.log 2>&1 &
+  sleep 1
+  if pgrep -f "$(pola_dash)" >/dev/null; then
+    echo "start dashboard -> pid $(pgrep -f "$(pola_dash)" | head -1) (http://127.0.0.1:8787)"
+  else
+    echo "GAGAL dashboard, cek dashboard.log"
+  fi
+fi

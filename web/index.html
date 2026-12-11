@@ -54,6 +54,17 @@
     border-bottom:1px solid var(--line);font-size:13px}
   .rej div:last-child{border-bottom:none}
   .rej span:last-child{color:var(--mut);text-align:right}
+  .paper{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  .paper .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;
+    border-bottom:1px solid var(--line);font-size:13px}
+  .paper .row:last-child{border-bottom:none}
+  .paper .row span:last-child{font-family:var(--mono);text-align:right}
+  .paper .kv{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px}
+  .paper .kv i{font-style:normal;white-space:nowrap}
+  .paper .head{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+  .paper table{margin:6px 0 10px}
+  .paper th{background:var(--panel)}
+  .paper .empty{color:var(--mut);font-size:13px;padding:8px 0}
   footer{margin-top:20px;color:var(--mut);font-size:12px;line-height:1.7}
   .foot{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:820px){
@@ -63,6 +74,8 @@
     .meta{text-align:left}
     th,td{padding:8px 7px}
     .hide-sm{display:none}
+    .paper .row{flex-direction:column;gap:2px}
+    .paper .row span:last-child{text-align:left;white-space:normal}
   }
 </style>
 </head>
@@ -83,7 +96,7 @@
 
   <div class="cards">
     <div class="card"><small>koin dipindai</small><b id="c-univ">—</b></div>
-    <div class="card"><small>APR 7d tertinggi</small><b id="c-top" class="pos">—</b></div>
+    <div class="card"><small>APR 7d tertinggi <span id="c-top-hint"></span></small><b id="c-top" class="pos">—</b></div>
     <div class="card"><small>lolos gate</small><b id="c-alert" class="pos">—</b></div>
     <div class="card"><small>APR tinggi, gagal gate</small><b id="c-rej" class="warn">—</b></div>
   </div>
@@ -118,6 +131,9 @@
     <tbody id="rows"></tbody>
   </table>
   </div>
+
+  <h2>Paper carry <span id="p-meta" style="text-transform:none;letter-spacing:0;color:var(--mut)"></span></h2>
+  <div class="paper" id="paper"><div class="empty">memuat…</div></div>
 
   <h2 id="rej-h">APR tinggi tapi gagal gate</h2>
   <div class="rej" id="rej"></div>
@@ -156,6 +172,8 @@ function render() {
   document.getElementById("c-rej").textContent = (data.rejected || []).length;
   const top = (data.rows || [])[0];
   document.getElementById("c-top").textContent = top ? fmt(top.apr_7d) : "—";
+  document.getElementById("c-top-hint").textContent =
+    top && !top.alert ? "(gagal gate)" : "(lolos gate)";
 
   const b = document.getElementById("banner");
   const n = (data.alerts || []).length;
@@ -188,10 +206,10 @@ function render() {
       <td class="hide-sm ${cls(r.apr_30d)}">${fmt(r.apr_30d)}</td>
       <td class="hide-sm">${r.pos_pct.toFixed(0)}%</td>
       <td class="hide-sm">${r.carry_cost_pct.toFixed(2)}%</td>
-      <td>${r.breakeven_days ? r.breakeven_days.toFixed(0) + " hari" : "—"}</td>
+      <td>${r.breakeven_days ? r.breakeven_days.toFixed(0) + " hari" : '<span title="data funding/spread belum cukup untuk menghitung balik modal">—</span>'}</td>
       <td class="hide-sm">${usd(r.depth_usd)}</td>
       <td>${r.status ? '<span class="pill hot">lolos</span>' : '<span class="pill">pantau</span>'}</td>
-    </tr>`).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--mut)">
+    </tr>`).join("") || `<tr><td colspan="12" style="text-align:center;color:var(--mut)">
       tidak ada baris untuk filter ini</td></tr>`;
 
   const rej = data.rejected || [];
@@ -200,6 +218,78 @@ function render() {
   document.getElementById("rej").innerHTML = rej.map(r =>
     `<div><span class="sym">${r.symbol} <span class="pos">${r.apr_7d.toFixed(2)}%</span></span>
      <span>${r.flags.join(" · ")}</span></div>`).join("");
+}
+
+function renderPaper(p) {
+  const el = document.getElementById("paper");
+  if (!p) { el.innerHTML = '<div class="empty">belum ada data paper carry</div>'; return; }
+  document.getElementById("p-meta").textContent =
+    "· modal buku $" + (p.modal_buku ?? 0).toLocaleString("en-US") +
+    " · notional/posisi $" + (p.notional ?? 0).toLocaleString("en-US") +
+    " · profil " + (p.profil?.label ?? "—") +
+    " · " + (p.n_closed ?? 0) + " posisi tertutup · diperbarui " + (p.generated_at ?? "—");
+
+  const sign = v => (v > 0 ? "+" : "") + (v ?? 0).toFixed(2);
+  const vcls = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
+  const pos = p.pnl || {};
+  const lim = p.limits || {};
+  const halt = p.halt
+    ? `<div class="row"><span class="neg">HALT aktif</span><span class="neg">${JSON.stringify(p.halt).slice(0, 200)}</span></div>`
+    : "";
+  let html = halt +
+    `<div class="row"><span>PnL</span><span class="kv">
+      <i>terbuka <b class="${vcls(pos.terbuka)}">${sign(pos.terbuka)}</b></i>
+      <i>total <b class="${vcls(pos.total)}">${sign(pos.total)}</b></i>
+      <i>1d <b class="${vcls(pos.d1)}">${sign(pos.d1)}</b></i>
+      <i>7d <b class="${vcls(pos.d7)}">${sign(pos.d7)}</b></i>
+      <i>30d <b class="${vcls(pos.d30)}">${sign(pos.d30)}</b></i></span></div>` +
+    `<div class="row"><span>Kill switch</span><span class="kv">
+      <i>harian ${lim.harian ?? "—"}%</i><i>mingguan ${lim.mingguan ?? "—"}%</i><i>bulanan ${lim.bulanan ?? "—"}%</i></span></div>`;
+
+  const positions = p.positions || [];
+  html += `<div class="head" style="padding-top:10px">Posisi terbuka (${positions.length})</div>`;
+  if (!positions.length) {
+    html += '<div class="empty">tidak ada posisi terbuka</div>';
+  } else {
+    html += `<table><thead><tr><th>simbol</th><th>hari</th><th>APR masuk</th>
+      <th class="hide-sm">funding</th><th class="hide-sm">basis geser</th><th>net</th><th class="hide-sm">notional</th></tr></thead><tbody>` +
+      positions.map(r => `<tr>
+        <td class="sym">${r.symbol || "?"}</td>
+        <td>${(r.hari ?? 0).toFixed(1)}</td>
+        <td>${fmt(r.apr_entry)}</td>
+        <td class="hide-sm">${fmt(r.funding_pct)}</td>
+        <td class="hide-sm">${fmt(r.basis_geser_pct)}</td>
+        <td class="${vcls(r.net_pct)}">${sign(r.net_pct)}</td>
+        <td class="hide-sm">${r.notional == null ? "—" : "$" + r.notional.toLocaleString("en-US")}</td>
+      </tr>`).join("") + `</tbody></table>`;
+  }
+
+  const closed = p.closed || [];
+  html += `<div class="head">Posisi tertutup (${closed.length})</div>`;
+  if (!closed.length) {
+    html += '<div class="empty">belum ada posisi tertutup</div>';
+  } else {
+    html += `<table><thead><tr><th>simbol</th><th>hari</th><th class="hide-sm">funding</th>
+      <th>net</th><th>alasan</th><th class="hide-sm">keluar</th></tr></thead><tbody>` +
+      closed.map(r => `<tr>
+        <td class="sym">${r.symbol || "?"}</td>
+        <td>${(r.hari ?? 0).toFixed(1)}</td>
+        <td class="hide-sm">${fmt(r.funding_pct)}</td>
+        <td class="${vcls(r.net_pct)}">${sign(r.net_pct)}</td>
+        <td style="text-align:left">${r.alasan || "—"}</td>
+        <td class="hide-sm">${r.keluar || "—"}</td>
+      </tr>`).join("") + `</tbody></table>`;
+  }
+  el.innerHTML = html;
+}
+
+async function loadPaper() {
+  try {
+    renderPaper(await (await fetch("/api/paper")).json());
+  } catch (e) {
+    document.getElementById("paper").innerHTML =
+      '<div class="empty">gagal memuat paper carry: ' + e + "</div>";
+  }
 }
 
 async function load() {
@@ -234,7 +324,9 @@ document.getElementById("btn-scan").onclick = async (e) => {
 };
 
 load();
+loadPaper();
 setInterval(load, 60000);
+setInterval(loadPaper, 60000);
 </script>
 </body>
 </html>

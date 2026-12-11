@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RADAR = os.path.join(ROOT, "radar.py")
 DATA = os.path.join(HERE, "radar.json")
+PAPER = os.path.join(HERE, "paper.json")
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -28,6 +29,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if not os.path.exists(DATA):
                 return self._send(200, b'{"rows":[],"note":"belum ada data"}', "application/json")
             return self._send(200, open(DATA, "rb").read(), "application/json")
+        if self.path.startswith("/api/paper"):
+            if not os.path.exists(PAPER):
+                return self._send(200, b'{"note":"belum ada data paper"}', "application/json")
+            return self._send(200, open(PAPER, "rb").read(), "application/json")
         if self.path in ("/", "/index.html"):
             return self._send(200, open(os.path.join(HERE, "index.html"), "rb").read(),
                               "text/html; charset=utf-8")
