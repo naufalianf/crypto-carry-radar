@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11 19:10 UTC",
+ "generated_at": "2026-12-11 23:10 UTC",
  "curve": [
   [
    1795509164,
@@ -442,8 +442,12 @@
    -4.68
   ],
   [
-   1797016242,
-   -4.68
+   1797030644,
+   -3.83
+  ],
+  [
+   1797030644,
+   -3.83
   ]
  ],
  "started_ms": 1795470995369,
@@ -502,39 +506,39 @@
  },
  "halt": null,
  "pnl": {
-  "terbuka": -1.93,
-  "total": -4.68,
-  "d1": -0.59,
-  "d7": 3.52,
-  "d30": -4.68
+  "terbuka": -1.09,
+  "total": -3.83,
+  "d1": 2.32,
+  "d7": 3.58,
+  "d30": -3.83
  },
  "positions": [
   {
    "symbol": "ZECUSDT",
-   "hari": 17.88,
+   "hari": 18.05,
    "apr_entry": 5.45,
    "funding_pct": 0.267,
-   "basis_geser_pct": 0.022,
-   "net_pct": -0.056,
+   "basis_geser_pct": 0.008,
+   "net_pct": -0.044,
    "notional": 1000.0,
    "lama": true
   },
   {
    "symbol": "OPGUSDT",
-   "hari": 16.47,
+   "hari": 16.64,
    "apr_entry": 5.48,
-   "funding_pct": 0.487,
-   "basis_geser_pct": 0.051,
-   "net_pct": -0.025,
+   "funding_pct": 0.492,
+   "basis_geser_pct": -0.1,
+   "net_pct": 0.097,
    "notional": 600.0,
    "lama": false
   },
   {
    "symbol": "BTCUSDT",
-   "hari": 10.64,
+   "hari": 10.81,
    "apr_entry": 6.24,
    "funding_pct": 0.068,
-   "basis_geser_pct": -0.037,
+   "basis_geser_pct": -0.036,
    "net_pct": -0.204,
    "notional": 600.0,
    "lama": false
