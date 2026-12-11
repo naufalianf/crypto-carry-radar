@@ -220,7 +220,7 @@ function render() {
      <span>${r.flags.join(" · ")}</span></div>`).join("");
 }
 
-function renderPaper(p) {
+function renderPaper(p, m) {
   const el = document.getElementById("paper");
   if (!p) { el.innerHTML = '<div class="empty">belum ada data paper carry</div>'; return; }
   document.getElementById("p-meta").textContent =
@@ -245,6 +245,14 @@ function renderPaper(p) {
       <i>30d <b class="${vcls(pos.d30)}">${sign(pos.d30)}</b></i></span></div>` +
     `<div class="row"><span>Kill switch</span><span class="kv">
       <i>harian ${lim.harian ?? "—"}%</i><i>mingguan ${lim.mingguan ?? "—"}%</i><i>bulanan ${lim.bulanan ?? "—"}%</i></span></div>`;
+  if (m && m.n_bar) {
+    const r2 = v => (v ?? 0).toFixed(2);
+    html += `<div class="row"><span>Metrik kurva <small style="color:var(--mut)">(${m.hari} hari, ${m.n_bar} titik, modal $${(m.modal ?? 0).toLocaleString("en-US")})</small></span><span class="kv">
+      <i>Sharpe ${r2(m.sharpe)}</i>
+      <i>MDD <span class="neg">${r2(m.mdd_pct)}%</span> ($${r2(m.mdd_usd)})</i>
+      <i>RF <span class="${(m.recovery_factor ?? 0) >= 0 ? "pos" : "neg"}">${m.recovery_factor == null ? "—" : r2(m.recovery_factor)}</span></i>
+      <i>return ${r2(m.return_pct)}%</i></span></div>`;
+  }
 
   const positions = p.positions || [];
   html += `<div class="head" style="padding-top:10px">Posisi terbuka (${positions.length})</div>`;
@@ -285,7 +293,11 @@ function renderPaper(p) {
 
 async function loadPaper() {
   try {
-    renderPaper(await (await fetch("/api/paper")).json());
+    const [p, m] = await Promise.all([
+      (await fetch("/api/paper")).json(),
+      fetch("/api/metrik").then(r => r.json()).catch(() => null),
+    ]);
+    renderPaper(p, m);
   } catch (e) {
     document.getElementById("paper").innerHTML =
       '<div class="empty">gagal memuat paper carry: ' + e + "</div>";

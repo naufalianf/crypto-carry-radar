@@ -14,6 +14,8 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import metrik  # noqa: E402  (modul kecil di folder yang sama)
 ROOT = os.path.dirname(HERE)
 RADAR = os.path.join(ROOT, "radar.py")
 DATA = os.path.join(HERE, "radar.json")
@@ -33,6 +35,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if not os.path.exists(PAPER):
                 return self._send(200, b'{"note":"belum ada data paper"}', "application/json")
             return self._send(200, open(PAPER, "rb").read(), "application/json")
+        if self.path.startswith("/api/metrik"):
+            return self._send(200, json.dumps(metrik.muat() or {}).encode(), "application/json")
         if self.path in ("/", "/index.html"):
             return self._send(200, open(os.path.join(HERE, "index.html"), "rb").read(),
                               "text/html; charset=utf-8")
