@@ -12,10 +12,12 @@ PY=/opt/hermes/.venv/bin/python3
 # Kalau nanti butuh openpyxl/dll, buat venv permanen di /opt/data/tools/venv lalu update baris ini.
 NAMES=(paper_carry scan_and_push watchdog supervisor)
 LOGS=(paper_carry_daemon.log radar_cron.log watchdog_daemon.log supervisor.log)
-# TESTNET=1 menyalakan paper_carry dengan --testnet: order demo nyata 600/posisi, maks 3.
-# Default mati supaya tidak ada order terkirim tanpa sengaja.
+# TESTNET=1 (default) menyalakan paper_carry dengan --testnet: order demo nyata 600/posisi, maks 3.
+# Default 1 supaya posisi testnet yang sudah terbuka bisa dikelola/ditutup daemon sendiri;
+# uang asli tetap terkunci di balik BINANCE_MODE=live + KUNCI_LIVE_DISETUJUI=1 di bawah.
+# TESTNET=0 untuk mode paper murni tanpa order apa pun.
 EXTRA_paper_carry=""
-[ "${TESTNET:-0}" = "1" ] && EXTRA_paper_carry="--testnet"
+[ "${TESTNET:-1}" = "1" ] && EXTRA_paper_carry="--testnet"
 # MAX_EXEC_POS = berapa posisi yang benar-benar dikirim ke bursa (sisanya paper).
 # Naikkan ke 3 hanya setelah satu siklus buka-tutup nyata bersih.
 export MAX_EXEC_POS="${MAX_EXEC_POS:-1}"

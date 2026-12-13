@@ -262,8 +262,11 @@ def _tutup_exec(sym, p):
     """Tutup kaki nyata. True kalau tertutup bersih. Gagal -> False + alert (posisi tetap terbuka)."""
     e = p["exec"]
     if EXCHANGE is None:
-        notif(f"EXEC {sym}: posisi nyata terbuka tapi daemon jalan tanpa --testnet; TIDAK ditutup "
-              f"di paper. Jalankan ulang dengan --testnet atau tutup manual.")
+        # Peringatkan maksimal sekali per hari per posisi supaya tidak spam tiap tick.
+        if time.time() - e.get("warn_ts", 0) > 86400:
+            e["warn_ts"] = time.time()
+            notif(f"EXEC {sym}: posisi nyata terbuka tapi daemon jalan tanpa --testnet; TIDAK ditutup "
+                  f"di paper. Jalankan ulang dengan --testnet atau tutup manual.")
         return False
     e["close_try"] = e.get("close_try", 0) + 1       # cid baru tiap percobaan (IOC kedaluwarsa memakan cid)
     hasil = execution.tutup_carry(EXCHANGE, sym, e["qty"], p.get("spot_now", p["spot_entry"]),
