@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13 02:52 UTC",
+ "generated_at": "2026-12-13 07:08 UTC",
  "curve": [
   [
    1795509164,
@@ -474,8 +474,16 @@
    -3.31
   ],
   [
-   1797130378,
-   -3.31
+   1797131291,
+   -3.36
+  ],
+  [
+   1797145694,
+   -3.01
+  ],
+  [
+   1797145694,
+   -3.01
   ]
  ],
  "started_ms": 1795470995369,
@@ -534,45 +542,43 @@
  },
  "halt": null,
  "pnl": {
-  "terbuka": -0.57,
-  "total": -3.31,
-  "d1": 0.52,
-  "d7": 3.75,
-  "d30": -3.31
+  "terbuka": 0.91,
+  "total": -3.01,
+  "d1": 1.4,
+  "d7": 4.05,
+  "d30": -3.01
  },
  "positions": [
   {
    "symbol": "ZECUSDT",
-   "hari": 19.2,
+   "hari": 19.38,
    "apr_entry": 5.45,
    "funding_pct": 0.292,
-   "basis_geser_pct": -0.036,
-   "net_pct": 0.023,
+   "basis_geser_pct": -0.022,
+   "net_pct": 0.009,
    "notional": 1000.0,
    "lama": true
   },
   {
    "symbol": "OPGUSDT",
-   "hari": 17.79,
+   "hari": 17.97,
    "apr_entry": 5.48,
-   "funding_pct": 0.527,
-   "basis_geser_pct": -0.023,
-   "net_pct": 0.072,
-   "notional": 600.0,
-   "lama": false
-  },
-  {
-   "symbol": "BTCUSDT",
-   "hari": 11.97,
-   "apr_entry": 6.24,
-   "funding_pct": 0.07,
-   "basis_geser_pct": -0.032,
-   "net_pct": -0.205,
+   "funding_pct": 0.532,
+   "basis_geser_pct": -0.097,
+   "net_pct": 0.136,
    "notional": 600.0,
    "lama": false
   }
  ],
  "closed": [
+  {
+   "symbol": "BTCUSDT",
+   "hari": 11.98,
+   "funding_pct": 0.07,
+   "net_pct": -0.196,
+   "alasan": "APR turun ke 0.39%",
+   "keluar": "2026-12-13 03:08"
+  },
   {
    "symbol": "QNTUSDT",
    "hari": 7.24,
@@ -582,5 +588,5 @@
    "keluar": "2026-12-01 03:42"
   }
  ],
- "n_closed": 1
+ "n_closed": 2
 }
