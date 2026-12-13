@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13 02:53 UTC",
+  "generated_at": "2026-12-13 03:08 UTC",
   "universe": 59,
   "scanned_rank": 60,
   "threshold": 8.0,
@@ -16,7 +16,7 @@
       "symbol": "HEIUSDT",
       "apr_7d": 75.62,
       "flags": [
-        "spread spot 43.3 bps",
+        "spread spot 43.8 bps",
         "volume 42 jt"
       ]
     },
@@ -128,18 +128,18 @@
       "pos_pct": 88.9,
       "bond_days": 667,
       "has_spot": true,
-      "spread_bps": 10.77,
-      "spot_spread_bps": 43.29,
-      "book_top_usd": 981,
+      "spread_bps": 4.36,
+      "spot_spread_bps": 43.76,
+      "book_top_usd": 75,
       "spot_vol_musd": 6.9,
-      "carry_cost_pct": 0.841,
-      "breakeven_days": 4.1,
+      "carry_cost_pct": 0.781,
+      "breakeven_days": 3.8,
       "flags": [
-        "spread spot 43.3 bps",
+        "spread spot 43.8 bps",
         "volume 42 jt"
       ],
       "alert": false,
-      "depth_usd": 15374
+      "depth_usd": 15854
     },
     {
       "symbol": "FIGHTUSDT",
@@ -175,16 +175,16 @@
         78.4,
         28.1
       ],
-      "volume_musd": 92.8,
+      "volume_musd": 92.2,
       "apr_7d": 68.36,
       "apr_30d": 95.52,
       "last_bps": 1.148,
       "pos_pct": 100.0,
       "bond_days": 323,
       "has_spot": false,
-      "spread_bps": 0.63,
+      "spread_bps": 3.16,
       "spot_spread_bps": null,
-      "book_top_usd": 24,
+      "book_top_usd": 68,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 1.6,
@@ -195,7 +195,7 @@
         "balik modal <3 hari: APR tidak stabil"
       ],
       "alert": false,
-      "depth_usd": 4926
+      "depth_usd": 5297
     },
     {
       "symbol": "POWERUSDT",
@@ -231,16 +231,16 @@
         40.4,
         25.1
       ],
-      "volume_musd": 128.7,
+      "volume_musd": 139.2,
       "apr_7d": 54.52,
       "apr_30d": 41.97,
       "last_bps": 2.714,
       "pos_pct": 100.0,
       "bond_days": 371,
       "has_spot": false,
-      "spread_bps": 2.44,
+      "spread_bps": 2.09,
       "spot_spread_bps": null,
-      "book_top_usd": 218,
+      "book_top_usd": 596,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 2.0,
@@ -251,7 +251,7 @@
         "balik modal <3 hari: APR tidak stabil"
       ],
       "alert": false,
-      "depth_usd": 18544
+      "depth_usd": 15275
     },
     {
       "symbol": "EVAAUSDT",
@@ -287,16 +287,16 @@
         42.9,
         20.4
       ],
-      "volume_musd": 261.9,
+      "volume_musd": 256.1,
       "apr_7d": 33.92,
       "apr_30d": 48.22,
       "last_bps": 0.5,
       "pos_pct": 98.9,
       "bond_days": 435,
       "has_spot": false,
-      "spread_bps": 1.42,
+      "spread_bps": 1.45,
       "spot_spread_bps": null,
-      "book_top_usd": 621,
+      "book_top_usd": 3961,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 3.2,
@@ -306,7 +306,7 @@
         "volume spot tak terbaca"
       ],
       "alert": false,
-      "depth_usd": 44675
+      "depth_usd": 41858
     },
     {
       "symbol": "PIEVERSEUSDT",
@@ -342,16 +342,16 @@
         33.6,
         21.7
       ],
-      "volume_musd": 71.0,
+      "volume_musd": 71.5,
       "apr_7d": 31.04,
       "apr_30d": 25.25,
       "last_bps": 2.195,
       "pos_pct": 100.0,
       "bond_days": 393,
       "has_spot": false,
-      "spread_bps": 1.1,
+      "spread_bps": 0.87,
       "spot_spread_bps": null,
-      "book_top_usd": 122,
+      "book_top_usd": 202,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 3.5,
@@ -361,7 +361,7 @@
         "volume spot tak terbaca"
       ],
       "alert": false,
-      "depth_usd": 6122
+      "depth_usd": 5254
     },
     {
       "symbol": "XMRUSDT",
@@ -397,7 +397,7 @@
         -16.8,
         10.3
       ],
-      "volume_musd": 37.5,
+      "volume_musd": 37.7,
       "apr_7d": 21.07,
       "apr_30d": 22.79,
       "last_bps": 0.831,
@@ -406,7 +406,7 @@
       "has_spot": false,
       "spread_bps": 0.29,
       "spot_spread_bps": null,
-      "book_top_usd": 1263,
+      "book_top_usd": 1683,
       "spot_vol_musd": 0.0,
       "carry_cost_pct": 0.3,
       "breakeven_days": 5.2,
@@ -416,7 +416,7 @@
         "volume 38 jt"
       ],
       "alert": false,
-      "depth_usd": 12241
+      "depth_usd": 21217
     },
     {
       "symbol": "RIVERUSDT",
@@ -452,16 +452,16 @@
         21.9,
         14.6
       ],
-      "volume_musd": 531.0,
+      "volume_musd": 533.7,
       "apr_7d": 15.81,
       "apr_30d": 0.37,
       "last_bps": 1.688,
       "pos_pct": 80.0,
       "bond_days": 421,
       "has_spot": false,
-      "spread_bps": 1.86,
+      "spread_bps": 0.91,
       "spot_spread_bps": null,
-      "book_top_usd": 198,
+      "book_top_usd": 810,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 6.9,
@@ -471,7 +471,7 @@
         "volume spot tak terbaca"
       ],
       "alert": false,
-      "depth_usd": 70216
+      "depth_usd": 48854
     },
     {
       "symbol": "SKYAIUSDT",
@@ -507,16 +507,16 @@
         5.5,
         5.5
       ],
-      "volume_musd": 56.8,
+      "volume_musd": 55.6,
       "apr_7d": 11.0,
       "apr_30d": 7.24,
       "last_bps": 0.5,
       "pos_pct": 100.0,
       "bond_days": 578,
       "has_spot": false,
-      "spread_bps": 2.26,
+      "spread_bps": 2.25,
       "spot_spread_bps": null,
-      "book_top_usd": 183,
+      "book_top_usd": 196,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 10.0,
@@ -526,7 +526,7 @@
         "volume spot tak terbaca"
       ],
       "alert": false,
-      "depth_usd": 28058
+      "depth_usd": 28172
     },
     {
       "symbol": "AKEUSDT",
@@ -569,9 +569,9 @@
       "pos_pct": 100.0,
       "bond_days": 442,
       "has_spot": false,
-      "spread_bps": 1.73,
+      "spread_bps": 1.75,
       "spot_spread_bps": null,
-      "book_top_usd": 190,
+      "book_top_usd": 99,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 17.1,
@@ -583,7 +583,7 @@
         "volume spot tak terbaca"
       ],
       "alert": false,
-      "depth_usd": 17869
+      "depth_usd": 19306
     },
     {
       "symbol": "IDOLUSDT",
@@ -619,16 +619,16 @@
         5.5,
         5.5
       ],
-      "volume_musd": 48.6,
+      "volume_musd": 49.1,
       "apr_7d": 5.48,
       "apr_30d": 8.61,
       "last_bps": 0.5,
       "pos_pct": 100.0,
       "bond_days": 526,
       "has_spot": false,
-      "spread_bps": 2.47,
+      "spread_bps": 3.89,
       "spot_spread_bps": null,
-      "book_top_usd": 125,
+      "book_top_usd": 48,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 20.0,
@@ -640,7 +640,7 @@
         "volume spot tak terbaca"
       ],
       "alert": false,
-      "depth_usd": 11625
+      "depth_usd": 9389
     },
     {
       "symbol": "ZECUSDT",
@@ -676,7 +676,7 @@
         5.2,
         5.6
       ],
-      "volume_musd": 757.4,
+      "volume_musd": 755.6,
       "apr_7d": 4.89,
       "apr_30d": 5.72,
       "last_bps": 0.397,
@@ -685,15 +685,15 @@
       "has_spot": true,
       "spread_bps": 0.14,
       "spot_spread_bps": 0.41,
-      "book_top_usd": 15544,
-      "spot_vol_musd": 64.4,
+      "book_top_usd": 13056,
+      "spot_vol_musd": 64.2,
       "carry_cost_pct": 0.306,
       "breakeven_days": 22.8,
       "flags": [
         "APR di bawah ambang"
       ],
       "alert": false,
-      "depth_usd": 165962
+      "depth_usd": 149839
     },
     {
       "symbol": "PREDICTUSDT",
@@ -729,24 +729,24 @@
         2.0,
         -24.4
       ],
-      "volume_musd": 62.8,
+      "volume_musd": 63.2,
       "apr_7d": 4.64,
       "apr_30d": 5.28,
       "last_bps": 0.5,
       "pos_pct": 96.7,
       "bond_days": 48,
       "has_spot": true,
-      "spread_bps": 4.71,
-      "spot_spread_bps": 8.23,
-      "book_top_usd": 256,
-      "spot_vol_musd": 15.1,
-      "carry_cost_pct": 0.429,
-      "breakeven_days": 33.8,
+      "spread_bps": 3.54,
+      "spot_spread_bps": 3.54,
+      "book_top_usd": 24,
+      "spot_vol_musd": 15.2,
+      "carry_cost_pct": 0.371,
+      "breakeven_days": 29.2,
       "flags": [
         "APR di bawah ambang"
       ],
       "alert": false,
-      "depth_usd": 21039
+      "depth_usd": 16876
     },
     {
       "symbol": "PONSUSDT",
@@ -782,16 +782,16 @@
         5.5,
         5.5
       ],
-      "volume_musd": 110.6,
+      "volume_musd": 111.2,
       "apr_7d": 4.42,
       "apr_30d": 8.63,
       "last_bps": 0.5,
       "pos_pct": 97.8,
       "bond_days": 97,
       "has_spot": false,
-      "spread_bps": 6.55,
+      "spread_bps": 6.66,
       "spot_spread_bps": null,
-      "book_top_usd": 3824,
+      "book_top_usd": 3449,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 24.8,
@@ -802,7 +802,7 @@
         "volume spot tak terbaca"
       ],
       "alert": false,
-      "depth_usd": 399206
+      "depth_usd": 394127
     },
     {
       "symbol": "ATUSDT",
@@ -838,24 +838,24 @@
         5.5,
         5.5
       ],
-      "volume_musd": 360.2,
+      "volume_musd": 364.3,
       "apr_7d": 4.38,
       "apr_30d": 4.95,
       "last_bps": 0.5,
       "pos_pct": 96.7,
       "bond_days": 409,
       "has_spot": true,
-      "spread_bps": 4.75,
-      "spot_spread_bps": 13.58,
-      "book_top_usd": 118,
-      "spot_vol_musd": 15.6,
-      "carry_cost_pct": 0.483,
-      "breakeven_days": 40.3,
+      "spread_bps": 3.97,
+      "spot_spread_bps": 6.62,
+      "book_top_usd": 544,
+      "spot_vol_musd": 15.9,
+      "carry_cost_pct": 0.406,
+      "breakeven_days": 33.8,
       "flags": [
         "APR di bawah ambang"
       ],
       "alert": false,
-      "depth_usd": 9127
+      "depth_usd": 16520
     },
     {
       "symbol": "EDENUSDT",
@@ -891,24 +891,24 @@
         1.8,
         5.5
       ],
-      "volume_musd": 319.1,
+      "volume_musd": 319.5,
       "apr_7d": 4.29,
       "apr_30d": 3.32,
       "last_bps": 0.5,
       "pos_pct": 87.8,
       "bond_days": 438,
       "has_spot": true,
-      "spread_bps": 2.22,
-      "spot_spread_bps": 6.65,
-      "book_top_usd": 91,
-      "spot_vol_musd": 30.7,
-      "carry_cost_pct": 0.389,
-      "breakeven_days": 33.0,
+      "spread_bps": 3.37,
+      "spot_spread_bps": 3.36,
+      "book_top_usd": 333,
+      "spot_vol_musd": 30.8,
+      "carry_cost_pct": 0.367,
+      "breakeven_days": 31.2,
       "flags": [
         "APR di bawah ambang"
       ],
       "alert": false,
-      "depth_usd": 53487
+      "depth_usd": 34443
     },
     {
       "symbol": "BLESSUSDT",
@@ -944,16 +944,16 @@
         2.5,
         5.5
       ],
-      "volume_musd": 38.5,
+      "volume_musd": 38.9,
       "apr_7d": 4.27,
       "apr_30d": 8.31,
       "last_bps": 0.5,
       "pos_pct": 97.8,
       "bond_days": 445,
       "has_spot": false,
-      "spread_bps": 2.15,
+      "spread_bps": 2.13,
       "spot_spread_bps": null,
-      "book_top_usd": 420,
+      "book_top_usd": 305,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 25.6,
@@ -961,11 +961,11 @@
         "tidak ada pasar spot: carry mustahil",
         "APR di bawah ambang",
         "spread spot tak terbaca",
-        "volume 38 jt",
+        "volume 39 jt",
         "volume spot tak terbaca"
       ],
       "alert": false,
-      "depth_usd": 13758
+      "depth_usd": 14504
     },
     {
       "symbol": "SHELLUSDT",
@@ -1001,25 +1001,25 @@
         4.3,
         5.5
       ],
-      "volume_musd": 45.7,
+      "volume_musd": 45.8,
       "apr_7d": 4.16,
       "apr_30d": 5.04,
       "last_bps": 0.5,
       "pos_pct": 97.8,
       "bond_days": 663,
       "has_spot": true,
-      "spread_bps": 3.23,
-      "spot_spread_bps": 6.46,
-      "book_top_usd": 192,
+      "spread_bps": 3.2,
+      "spot_spread_bps": 9.58,
+      "book_top_usd": 782,
       "spot_vol_musd": 4.6,
-      "carry_cost_pct": 0.397,
-      "breakeven_days": 34.8,
+      "carry_cost_pct": 0.428,
+      "breakeven_days": 37.5,
       "flags": [
         "APR di bawah ambang",
         "volume 46 jt"
       ],
       "alert": false,
-      "depth_usd": 64328
+      "depth_usd": 51393
     },
     {
       "symbol": "INITUSDT",
@@ -1062,18 +1062,18 @@
       "pos_pct": 85.6,
       "bond_days": 605,
       "has_spot": true,
-      "spread_bps": 3.3,
-      "spot_spread_bps": 9.88,
-      "book_top_usd": 146,
+      "spread_bps": 3.93,
+      "spot_spread_bps": 5.23,
+      "book_top_usd": 191,
       "spot_vol_musd": 5.6,
-      "carry_cost_pct": 0.432,
-      "breakeven_days": 39.6,
+      "carry_cost_pct": 0.392,
+      "breakeven_days": 35.9,
       "flags": [
         "APR di bawah ambang",
         "volume 37 jt"
       ],
       "alert": false,
-      "depth_usd": 11983
+      "depth_usd": 11925
     },
     {
       "symbol": "GIGGLEUSDT",
@@ -1116,17 +1116,17 @@
       "pos_pct": 83.3,
       "bond_days": 429,
       "has_spot": true,
-      "spread_bps": 4.95,
-      "spot_spread_bps": 9.89,
-      "book_top_usd": 1709,
+      "spread_bps": 4.9,
+      "spot_spread_bps": 9.78,
+      "book_top_usd": 957,
       "spot_vol_musd": 10.3,
-      "carry_cost_pct": 0.448,
-      "breakeven_days": 42.7,
+      "carry_cost_pct": 0.447,
+      "breakeven_days": 42.6,
       "flags": [
         "APR di bawah ambang"
       ],
       "alert": false,
-      "depth_usd": 251479
+      "depth_usd": 306701
     },
     {
       "symbol": "MONUSDT",
@@ -1162,24 +1162,24 @@
         3.0,
         1.4
       ],
-      "volume_musd": 64.5,
+      "volume_musd": 64.7,
       "apr_7d": 3.3,
       "apr_30d": -0.01,
       "last_bps": 0.5,
       "pos_pct": 75.6,
       "bond_days": 428,
       "has_spot": true,
-      "spread_bps": 13.82,
-      "spot_spread_bps": 4.14,
-      "book_top_usd": 14988,
-      "spot_vol_musd": 12.4,
-      "carry_cost_pct": 0.48,
-      "breakeven_days": 53.1,
+      "spread_bps": 13.88,
+      "spot_spread_bps": 6.92,
+      "book_top_usd": 12093,
+      "spot_vol_musd": 12.5,
+      "carry_cost_pct": 0.508,
+      "breakeven_days": 56.2,
       "flags": [
         "APR di bawah ambang"
       ],
       "alert": false,
-      "depth_usd": 970369
+      "depth_usd": 1042206
     },
     {
       "symbol": "QNTUSDT",
@@ -1215,7 +1215,7 @@
         3.6,
         1.0
       ],
-      "volume_musd": 64.9,
+      "volume_musd": 65.2,
       "apr_7d": 3.03,
       "apr_30d": 3.88,
       "last_bps": -0.178,
@@ -1223,8 +1223,8 @@
       "bond_days": 1516,
       "has_spot": true,
       "spread_bps": 2.49,
-      "spot_spread_bps": 4.14,
-      "book_top_usd": 482,
+      "spot_spread_bps": 4.15,
+      "book_top_usd": 277,
       "spot_vol_musd": 10.1,
       "carry_cost_pct": 0.366,
       "breakeven_days": 44.1,
@@ -1268,17 +1268,17 @@
         7.8,
         2.3
       ],
-      "volume_musd": 744.1,
+      "volume_musd": 747.5,
       "apr_7d": 2.83,
       "apr_30d": 0.82,
       "last_bps": 0.059,
       "pos_pct": 60.0,
       "bond_days": 2280,
       "has_spot": true,
-      "spread_bps": 1.74,
-      "spot_spread_bps": 1.74,
-      "book_top_usd": 154220,
-      "spot_vol_musd": 128.7,
+      "spread_bps": 1.73,
+      "spot_spread_bps": 1.73,
+      "book_top_usd": 228566,
+      "spot_vol_musd": 128.5,
       "carry_cost_pct": 0.335,
       "breakeven_days": 43.1,
       "flags": [
@@ -1321,18 +1321,18 @@
         1.4,
         2.8
       ],
-      "volume_musd": 102.4,
+      "volume_musd": 103.0,
       "apr_7d": 2.8,
       "apr_30d": 1.95,
       "last_bps": 0.585,
       "pos_pct": 71.1,
       "bond_days": 2346,
       "has_spot": true,
-      "spread_bps": 2.08,
-      "spot_spread_bps": 2.08,
-      "book_top_usd": 63038,
+      "spread_bps": 2.07,
+      "spot_spread_bps": 2.07,
+      "book_top_usd": 34701,
       "spot_vol_musd": 14.5,
-      "carry_cost_pct": 0.342,
+      "carry_cost_pct": 0.341,
       "breakeven_days": 44.5,
       "flags": [
         "APR di bawah ambang"
@@ -1381,12 +1381,12 @@
       "pos_pct": 84.4,
       "bond_days": 520,
       "has_spot": true,
-      "spread_bps": 4.18,
-      "spot_spread_bps": 4.18,
-      "book_top_usd": 10875,
+      "spread_bps": 4.19,
+      "spot_spread_bps": 4.19,
+      "book_top_usd": 10553,
       "spot_vol_musd": 4.3,
       "carry_cost_pct": 0.384,
-      "breakeven_days": 54.2,
+      "breakeven_days": 54.3,
       "flags": [
         "APR di bawah ambang",
         "volume 29 jt"
@@ -1428,7 +1428,7 @@
         5.5,
         0.6
       ],
-      "volume_musd": 202.0,
+      "volume_musd": 201.9,
       "apr_7d": 2.45,
       "apr_30d": 3.16,
       "last_bps": 0.159,
@@ -1436,9 +1436,9 @@
       "bond_days": 561,
       "has_spot": true,
       "spread_bps": 0.17,
-      "spot_spread_bps": 1.67,
-      "book_top_usd": 4021,
-      "spot_vol_musd": 28.0,
+      "spot_spread_bps": 1.66,
+      "book_top_usd": 21649,
+      "spot_vol_musd": 27.9,
       "carry_cost_pct": 0.318,
       "breakeven_days": 47.3,
       "flags": [
@@ -1481,16 +1481,16 @@
         5.5,
         -16.9
       ],
-      "volume_musd": 29.4,
+      "volume_musd": 29.6,
       "apr_7d": 2.28,
       "apr_30d": 4.73,
       "last_bps": -0.304,
       "pos_pct": 96.7,
       "bond_days": 765,
       "has_spot": false,
-      "spread_bps": 8.39,
+      "spread_bps": 4.01,
       "spot_spread_bps": null,
-      "book_top_usd": 242,
+      "book_top_usd": 169,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 47.9,
@@ -1498,7 +1498,7 @@
         "tidak ada pasar spot: carry mustahil",
         "APR di bawah ambang",
         "spread spot tak terbaca",
-        "volume 29 jt",
+        "volume 30 jt",
         "volume spot tak terbaca"
       ],
       "alert": false,
@@ -1538,22 +1538,22 @@
         6.3,
         -5.4
       ],
-      "volume_musd": 47.8,
+      "volume_musd": 49.6,
       "apr_7d": 2.0,
       "apr_30d": 3.23,
       "last_bps": -0.236,
       "pos_pct": 77.8,
       "bond_days": 2276,
       "has_spot": true,
-      "spread_bps": 2.55,
+      "spread_bps": 2.54,
       "spot_spread_bps": 2.54,
-      "book_top_usd": 12631,
-      "spot_vol_musd": 10.5,
+      "book_top_usd": 6390,
+      "spot_vol_musd": 11.0,
       "carry_cost_pct": 0.351,
-      "breakeven_days": 64.2,
+      "breakeven_days": 64.1,
       "flags": [
         "APR di bawah ambang",
-        "volume 48 jt"
+        "volume 50 jt"
       ],
       "alert": false,
       "depth_usd": null
@@ -1592,19 +1592,19 @@
         -3.2,
         -2.4
       ],
-      "volume_musd": 143.3,
+      "volume_musd": 143.8,
       "apr_7d": 1.7,
       "apr_30d": 3.9,
       "last_bps": 0.932,
       "pos_pct": 68.9,
       "bond_days": 2249,
       "has_spot": true,
-      "spread_bps": 3.98,
-      "spot_spread_bps": 3.98,
-      "book_top_usd": 52383,
+      "spread_bps": 4.0,
+      "spot_spread_bps": 4.0,
+      "book_top_usd": 25955,
       "spot_vol_musd": 24.9,
       "carry_cost_pct": 0.38,
-      "breakeven_days": 81.5,
+      "breakeven_days": 81.6,
       "flags": [
         "APR di bawah ambang"
       ],
@@ -1652,9 +1652,9 @@
       "pos_pct": 90.0,
       "bond_days": 582,
       "has_spot": false,
-      "spread_bps": 9.1,
+      "spread_bps": 9.0,
       "spot_spread_bps": null,
-      "book_top_usd": 729,
+      "book_top_usd": 1487,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": 117.5,
@@ -1711,8 +1711,8 @@
       "has_spot": true,
       "spread_bps": 0.22,
       "spot_spread_bps": 0.22,
-      "book_top_usd": 11722,
-      "spot_vol_musd": 27.4,
+      "book_top_usd": 23226,
+      "spot_vol_musd": 27.3,
       "carry_cost_pct": 0.304,
       "breakeven_days": 179.1,
       "flags": [
@@ -1755,7 +1755,7 @@
         0.4,
         1.1
       ],
-      "volume_musd": 2514.3,
+      "volume_musd": 2547.5,
       "apr_7d": 0.58,
       "apr_30d": 2.59,
       "last_bps": 0.151,
@@ -1764,8 +1764,8 @@
       "has_spot": true,
       "spread_bps": 0.07,
       "spot_spread_bps": 0.07,
-      "book_top_usd": 219021,
-      "spot_vol_musd": 198.1,
+      "book_top_usd": 298649,
+      "spot_vol_musd": 197.7,
       "carry_cost_pct": 0.301,
       "breakeven_days": 190.9,
       "flags": [
@@ -1808,7 +1808,7 @@
         1.1,
         0.9
       ],
-      "volume_musd": 6357.0,
+      "volume_musd": 6368.5,
       "apr_7d": 0.39,
       "apr_30d": 3.41,
       "last_bps": 0.197,
@@ -1817,8 +1817,8 @@
       "has_spot": true,
       "spread_bps": 0.02,
       "spot_spread_bps": 0.0,
-      "book_top_usd": 230196,
-      "spot_vol_musd": 700.0,
+      "book_top_usd": 299733,
+      "spot_vol_musd": 695.5,
       "carry_cost_pct": 0.3,
       "breakeven_days": 283.3,
       "flags": [
@@ -1861,7 +1861,7 @@
         -4.6,
         -0.6
       ],
-      "volume_musd": 33.7,
+      "volume_musd": 33.6,
       "apr_7d": 0.34,
       "apr_30d": -1.04,
       "last_bps": 0.108,
@@ -1869,11 +1869,11 @@
       "bond_days": 975,
       "has_spot": true,
       "spread_bps": 0.67,
-      "spot_spread_bps": 6.73,
-      "book_top_usd": 1505,
+      "spot_spread_bps": 6.72,
+      "book_top_usd": 2033,
       "spot_vol_musd": 5.3,
       "carry_cost_pct": 0.374,
-      "breakeven_days": 401.1,
+      "breakeven_days": 401.0,
       "flags": [
         "APR di bawah ambang",
         "volume 34 jt"
@@ -1915,19 +1915,19 @@
         6.0,
         -1.5
       ],
-      "volume_musd": 74.8,
+      "volume_musd": 75.6,
       "apr_7d": 0.26,
       "apr_30d": 0.54,
       "last_bps": -0.113,
       "pos_pct": 56.7,
       "bond_days": 2529,
       "has_spot": true,
-      "spread_bps": 2.5,
-      "spot_spread_bps": 2.5,
-      "book_top_usd": 18342,
+      "spread_bps": 2.51,
+      "spot_spread_bps": 2.51,
+      "book_top_usd": 2606,
       "spot_vol_musd": 19.0,
       "carry_cost_pct": 0.35,
-      "breakeven_days": 494.0,
+      "breakeven_days": 494.3,
       "flags": [
         "APR di bawah ambang"
       ],
@@ -1968,7 +1968,7 @@
         -0.7,
         6.1
       ],
-      "volume_musd": 52.4,
+      "volume_musd": 52.6,
       "apr_7d": -0.27,
       "apr_30d": 3.2,
       "last_bps": 0.455,
@@ -1976,8 +1976,8 @@
       "bond_days": 2521,
       "has_spot": true,
       "spread_bps": 1.39,
-      "spot_spread_bps": 1.39,
-      "book_top_usd": 9913,
+      "spot_spread_bps": 1.38,
+      "book_top_usd": 13311,
       "spot_vol_musd": 7.3,
       "carry_cost_pct": 0.328,
       "breakeven_days": null,
@@ -2028,16 +2028,15 @@
       "pos_pct": 94.4,
       "bond_days": 549,
       "has_spot": false,
-      "spread_bps": 22.73,
+      "spread_bps": 11.37,
       "spot_spread_bps": null,
-      "book_top_usd": 5979,
+      "book_top_usd": 1390,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": null,
       "flags": [
         "tidak ada pasar spot: carry mustahil",
         "APR di bawah ambang",
-        "spread 22.7 bps",
         "spread spot tak terbaca",
         "volume 27 jt",
         "volume spot tak terbaca"
@@ -2079,7 +2078,7 @@
         2.0,
         0.7
       ],
-      "volume_musd": 233.2,
+      "volume_musd": 235.1,
       "apr_7d": -0.99,
       "apr_30d": 1.36,
       "last_bps": 0.407,
@@ -2088,8 +2087,8 @@
       "has_spot": true,
       "spread_bps": 1.28,
       "spot_spread_bps": 1.28,
-      "book_top_usd": 68226,
-      "spot_vol_musd": 53.5,
+      "book_top_usd": 140468,
+      "spot_vol_musd": 53.3,
       "carry_cost_pct": 0.326,
       "breakeven_days": null,
       "flags": [
@@ -2132,7 +2131,7 @@
         1.1,
         -6.4
       ],
-      "volume_musd": 129.1,
+      "volume_musd": 128.4,
       "apr_7d": -1.54,
       "apr_30d": 1.19,
       "last_bps": -1.057,
@@ -2141,8 +2140,8 @@
       "has_spot": true,
       "spread_bps": 1.02,
       "spot_spread_bps": 10.17,
-      "book_top_usd": 4731,
-      "spot_vol_musd": 24.3,
+      "book_top_usd": 12081,
+      "spot_vol_musd": 24.2,
       "carry_cost_pct": 0.412,
       "breakeven_days": null,
       "flags": [
@@ -2185,7 +2184,7 @@
         2.3,
         1.7
       ],
-      "volume_musd": 25.7,
+      "volume_musd": 25.6,
       "apr_7d": -1.71,
       "apr_30d": 0.93,
       "last_bps": 0.263,
@@ -2194,8 +2193,8 @@
       "has_spot": true,
       "spread_bps": 3.91,
       "spot_spread_bps": 3.9,
-      "book_top_usd": 1099,
-      "spot_vol_musd": 4.3,
+      "book_top_usd": 831,
+      "spot_vol_musd": 4.2,
       "carry_cost_pct": 0.378,
       "breakeven_days": null,
       "flags": [
@@ -2248,8 +2247,8 @@
       "has_spot": true,
       "spread_bps": 1.71,
       "spot_spread_bps": 1.71,
-      "book_top_usd": 11230,
-      "spot_vol_musd": 7.6,
+      "book_top_usd": 9191,
+      "spot_vol_musd": 7.7,
       "carry_cost_pct": 0.334,
       "breakeven_days": null,
       "flags": [
@@ -2293,18 +2292,18 @@
         -31.7,
         -5.9
       ],
-      "volume_musd": 54.2,
+      "volume_musd": 54.1,
       "apr_7d": -2.99,
       "apr_30d": 3.51,
       "last_bps": -1.333,
       "pos_pct": 92.2,
       "bond_days": 409,
       "has_spot": true,
-      "spread_bps": 1.36,
-      "spot_spread_bps": 13.61,
-      "book_top_usd": 1809,
+      "spread_bps": 2.73,
+      "spot_spread_bps": 13.63,
+      "book_top_usd": 303,
       "spot_vol_musd": 17.5,
-      "carry_cost_pct": 0.45,
+      "carry_cost_pct": 0.464,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang"
@@ -2346,7 +2345,7 @@
         -3.1,
         -14.0
       ],
-      "volume_musd": 60.7,
+      "volume_musd": 60.0,
       "apr_7d": -3.69,
       "apr_30d": 1.8,
       "last_bps": -0.174,
@@ -2354,10 +2353,10 @@
       "bond_days": 2248,
       "has_spot": true,
       "spread_bps": 1.12,
-      "spot_spread_bps": 2.24,
-      "book_top_usd": 1491,
-      "spot_vol_musd": 7.2,
-      "carry_cost_pct": 0.334,
+      "spot_spread_bps": 1.12,
+      "book_top_usd": 1927,
+      "spot_vol_musd": 7.1,
+      "carry_cost_pct": 0.322,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang"
@@ -2399,7 +2398,7 @@
         -9.1,
         -4.4
       ],
-      "volume_musd": 24.3,
+      "volume_musd": 24.4,
       "apr_7d": -4.71,
       "apr_30d": -2.53,
       "last_bps": -0.282,
@@ -2407,10 +2406,10 @@
       "bond_days": 2248,
       "has_spot": true,
       "spread_bps": 2.52,
-      "spot_spread_bps": 2.52,
-      "book_top_usd": 5437,
+      "spot_spread_bps": 7.56,
+      "book_top_usd": 7209,
       "spot_vol_musd": 1.7,
-      "carry_cost_pct": 0.35,
+      "carry_cost_pct": 0.401,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
@@ -2453,7 +2452,7 @@
         0.2,
         -3.6
       ],
-      "volume_musd": 27.3,
+      "volume_musd": 27.2,
       "apr_7d": -4.72,
       "apr_30d": -6.19,
       "last_bps": -0.03,
@@ -2462,7 +2461,7 @@
       "has_spot": true,
       "spread_bps": 0.54,
       "spot_spread_bps": 5.35,
-      "book_top_usd": 1349,
+      "book_top_usd": 817,
       "spot_vol_musd": 1.8,
       "carry_cost_pct": 0.359,
       "breakeven_days": null,
@@ -2507,18 +2506,18 @@
         -6.8,
         -11.9
       ],
-      "volume_musd": 27.8,
+      "volume_musd": 27.7,
       "apr_7d": -5.04,
       "apr_30d": -17.11,
       "last_bps": -1.215,
       "pos_pct": 13.3,
       "bond_days": 693,
       "has_spot": true,
-      "spread_bps": 13.43,
-      "spot_spread_bps": 13.41,
-      "book_top_usd": 45321,
+      "spread_bps": 13.45,
+      "spot_spread_bps": 13.43,
+      "book_top_usd": 56072,
       "spot_vol_musd": 4.2,
-      "carry_cost_pct": 0.568,
+      "carry_cost_pct": 0.569,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
@@ -2561,18 +2560,18 @@
         -3.5,
         -10.5
       ],
-      "volume_musd": 50.5,
+      "volume_musd": 50.7,
       "apr_7d": -6.68,
       "apr_30d": -5.37,
       "last_bps": -1.489,
       "pos_pct": 24.4,
       "bond_days": 2271,
       "has_spot": true,
-      "spread_bps": 1.73,
-      "spot_spread_bps": 1.73,
-      "book_top_usd": 10036,
+      "spread_bps": 1.72,
+      "spot_spread_bps": 1.72,
+      "book_top_usd": 9620,
       "spot_vol_musd": 9.0,
-      "carry_cost_pct": 0.335,
+      "carry_cost_pct": 0.334,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang"
@@ -2614,22 +2613,22 @@
         5.5,
         -78.9
       ],
-      "volume_musd": 70.2,
+      "volume_musd": 72.2,
       "apr_7d": -6.91,
       "apr_30d": -0.97,
       "last_bps": -20.183,
       "pos_pct": 78.9,
       "bond_days": 978,
       "has_spot": true,
-      "spread_bps": 11.07,
-      "spot_spread_bps": 55.4,
-      "book_top_usd": 4599,
+      "spread_bps": 5.62,
+      "spot_spread_bps": 56.34,
+      "book_top_usd": 5152,
       "spot_vol_musd": 5.7,
-      "carry_cost_pct": 0.965,
+      "carry_cost_pct": 0.92,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
-        "spread spot 55.4 bps"
+        "spread spot 56.3 bps"
       ],
       "alert": false,
       "depth_usd": null
@@ -2668,16 +2667,16 @@
         -13.5,
         -11.7
       ],
-      "volume_musd": 45.8,
+      "volume_musd": 45.7,
       "apr_7d": -8.37,
       "apr_30d": -6.44,
       "last_bps": -1.618,
       "pos_pct": 37.8,
       "bond_days": 2507,
       "has_spot": true,
-      "spread_bps": 8.05,
-      "spot_spread_bps": 8.04,
-      "book_top_usd": 126472,
+      "spread_bps": 8.04,
+      "spot_spread_bps": 8.03,
+      "book_top_usd": 122120,
       "spot_vol_musd": 6.3,
       "carry_cost_pct": 0.461,
       "breakeven_days": null,
@@ -2730,10 +2729,10 @@
       "bond_days": 396,
       "has_spot": true,
       "spread_bps": 0.71,
-      "spot_spread_bps": 14.23,
-      "book_top_usd": 191,
+      "spot_spread_bps": 7.1,
+      "book_top_usd": 53,
       "spot_vol_musd": 5.1,
-      "carry_cost_pct": 0.449,
+      "carry_cost_pct": 0.378,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
@@ -2776,7 +2775,7 @@
         -15.0,
         -7.8
       ],
-      "volume_musd": 34.8,
+      "volume_musd": 34.4,
       "apr_7d": -10.85,
       "apr_30d": -3.82,
       "last_bps": -1.053,
@@ -2784,14 +2783,14 @@
       "bond_days": 1360,
       "has_spot": true,
       "spread_bps": 1.01,
-      "spot_spread_bps": 10.11,
-      "book_top_usd": 605,
+      "spot_spread_bps": 10.08,
+      "book_top_usd": 864,
       "spot_vol_musd": 5.3,
       "carry_cost_pct": 0.411,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
-        "volume 35 jt"
+        "volume 34 jt"
       ],
       "alert": false,
       "depth_usd": null
@@ -2830,22 +2829,21 @@
         4.7,
         -131.3
       ],
-      "volume_musd": 82.9,
+      "volume_musd": 83.2,
       "apr_7d": -14.24,
       "apr_30d": -1.04,
       "last_bps": -1.979,
       "pos_pct": 84.4,
       "bond_days": 1039,
       "has_spot": true,
-      "spread_bps": 10.02,
-      "spot_spread_bps": 19.98,
-      "book_top_usd": 2264,
+      "spread_bps": 10.01,
+      "spot_spread_bps": 9.98,
+      "book_top_usd": 1088,
       "spot_vol_musd": 8.3,
-      "carry_cost_pct": 0.6,
+      "carry_cost_pct": 0.5,
       "breakeven_days": null,
       "flags": [
-        "APR di bawah ambang",
-        "spread spot 20.0 bps"
+        "APR di bawah ambang"
       ],
       "alert": false,
       "depth_usd": null
@@ -2884,22 +2882,22 @@
         -11.1,
         -172.5
       ],
-      "volume_musd": 55.6,
+      "volume_musd": 55.8,
       "apr_7d": -27.06,
       "apr_30d": -1.37,
       "last_bps": -15.558,
       "pos_pct": 78.9,
       "bond_days": 1356,
       "has_spot": true,
-      "spread_bps": 9.28,
-      "spot_spread_bps": 46.19,
-      "book_top_usd": 757,
+      "spread_bps": 9.14,
+      "spot_spread_bps": 45.56,
+      "book_top_usd": 451,
       "spot_vol_musd": 3.1,
-      "carry_cost_pct": 0.855,
+      "carry_cost_pct": 0.847,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
-        "spread spot 46.2 bps"
+        "spread spot 45.6 bps"
       ],
       "alert": false,
       "depth_usd": null
@@ -2938,7 +2936,7 @@
         -23.0,
         -22.4
       ],
-      "volume_musd": 31.4,
+      "volume_musd": 31.5,
       "apr_7d": -29.58,
       "apr_30d": -11.68,
       "last_bps": -1.365,
@@ -2946,14 +2944,15 @@
       "bond_days": 2370,
       "has_spot": true,
       "spread_bps": 1.09,
-      "spot_spread_bps": 10.86,
-      "book_top_usd": 479,
+      "spot_spread_bps": 21.79,
+      "book_top_usd": 353,
       "spot_vol_musd": 4.2,
-      "carry_cost_pct": 0.42,
+      "carry_cost_pct": 0.529,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
-        "volume 31 jt"
+        "spread spot 21.8 bps",
+        "volume 32 jt"
       ],
       "alert": false,
       "depth_usd": null
@@ -2992,22 +2991,22 @@
         -13.7,
         -15.1
       ],
-      "volume_musd": 24.6,
+      "volume_musd": 24.4,
       "apr_7d": -33.83,
       "apr_30d": -28.48,
       "last_bps": -1.859,
       "pos_pct": 3.3,
       "bond_days": 1237,
       "has_spot": true,
-      "spread_bps": 4.9,
+      "spread_bps": 4.91,
       "spot_spread_bps": 4.9,
-      "book_top_usd": 40201,
+      "book_top_usd": 34207,
       "spot_vol_musd": 3.3,
       "carry_cost_pct": 0.398,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
-        "volume 25 jt"
+        "volume 24 jt"
       ],
       "alert": false,
       "depth_usd": null
@@ -3046,7 +3045,7 @@
         -41.6,
         -39.6
       ],
-      "volume_musd": 76.5,
+      "volume_musd": 76.6,
       "apr_7d": -34.95,
       "apr_30d": -16.22,
       "last_bps": -3.344,
@@ -3055,8 +3054,8 @@
       "has_spot": true,
       "spread_bps": 2.72,
       "spot_spread_bps": 2.72,
-      "book_top_usd": 4916,
-      "spot_vol_musd": 9.7,
+      "book_top_usd": 3449,
+      "spot_vol_musd": 9.8,
       "carry_cost_pct": 0.354,
       "breakeven_days": null,
       "flags": [
@@ -3099,7 +3098,7 @@
         -6.4,
         -17.8
       ],
-      "volume_musd": 124.0,
+      "volume_musd": 123.6,
       "apr_7d": -36.91,
       "apr_30d": -26.61,
       "last_bps": -2.543,
@@ -3108,7 +3107,7 @@
       "has_spot": false,
       "spread_bps": 0.28,
       "spot_spread_bps": null,
-      "book_top_usd": 1727,
+      "book_top_usd": 3526,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": null,
@@ -3155,22 +3154,22 @@
         -63.6,
         -101.6
       ],
-      "volume_musd": 25.4,
+      "volume_musd": 25.0,
       "apr_7d": -124.21,
       "apr_30d": -415.19,
       "last_bps": -8.803,
       "pos_pct": 7.8,
       "bond_days": 1949,
       "has_spot": true,
-      "spread_bps": 3.07,
-      "spot_spread_bps": 24.43,
-      "book_top_usd": 914,
+      "spread_bps": 3.08,
+      "spot_spread_bps": 18.34,
+      "book_top_usd": 1565,
       "spot_vol_musd": 0.5,
-      "carry_cost_pct": 0.575,
+      "carry_cost_pct": 0.514,
       "breakeven_days": null,
       "flags": [
         "APR di bawah ambang",
-        "spread spot 24.4 bps",
+        "spread spot 18.3 bps",
         "volume 25 jt",
         "order 600$ terlalu besar untuk vol spot 0.5 jt"
       ],
@@ -3211,22 +3210,21 @@
         -215.8,
         -204.6
       ],
-      "volume_musd": 143.6,
+      "volume_musd": 143.1,
       "apr_7d": -322.63,
       "apr_30d": -238.6,
       "last_bps": -20.738,
       "pos_pct": 8.9,
       "bond_days": 450,
       "has_spot": true,
-      "spread_bps": 5.45,
-      "spot_spread_bps": 26.99,
-      "book_top_usd": 559,
-      "spot_vol_musd": 10.1,
-      "carry_cost_pct": 0.624,
+      "spread_bps": 1.36,
+      "spot_spread_bps": 13.49,
+      "book_top_usd": 423,
+      "spot_vol_musd": 10.0,
+      "carry_cost_pct": 0.448,
       "breakeven_days": null,
       "flags": [
-        "APR di bawah ambang",
-        "spread spot 27.0 bps"
+        "APR di bawah ambang"
       ],
       "alert": false,
       "depth_usd": null
@@ -3265,16 +3263,16 @@
         -94.1,
         -57.9
       ],
-      "volume_musd": 964.8,
+      "volume_musd": 956.1,
       "apr_7d": -419.37,
       "apr_30d": -99.01,
       "last_bps": -5.229,
       "pos_pct": 47.8,
       "bond_days": 191,
       "has_spot": false,
-      "spread_bps": 1.42,
+      "spread_bps": 1.89,
       "spot_spread_bps": null,
-      "book_top_usd": 38,
+      "book_top_usd": 415,
       "spot_vol_musd": null,
       "carry_cost_pct": 0.3,
       "breakeven_days": null,
