@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16 23:08 UTC",
+ "generated_at": "2026-12-17 03:08 UTC",
  "curve": [
   [
    1795509164,
@@ -570,8 +570,12 @@
    -3.29
   ],
   [
-   1797462513,
-   -3.29
+   1797476914,
+   -2.41
+  ],
+  [
+   1797476914,
+   -2.41
   ]
  ],
  "started_ms": 1795470995369,
@@ -630,30 +634,30 @@
  },
  "halt": null,
  "pnl": {
-  "terbuka": 0.64,
-  "total": -3.29,
-  "d1": 0.1,
-  "d7": 1.57,
-  "d30": -3.29
+  "terbuka": 1.51,
+  "total": -2.41,
+  "d1": 1.26,
+  "d7": 1.93,
+  "d30": -2.41
  },
  "positions": [
   {
    "symbol": "ZECUSDT",
-   "hari": 23.05,
+   "hari": 23.22,
    "apr_entry": 5.45,
-   "funding_pct": 0.376,
-   "basis_geser_pct": 0.034,
-   "net_pct": 0.045,
+   "funding_pct": 0.386,
+   "basis_geser_pct": -0.014,
+   "net_pct": 0.095,
    "notional": 1000.0,
    "lama": true
   },
   {
    "symbol": "OPGUSDT",
-   "hari": 21.64,
+   "hari": 21.81,
    "apr_entry": 5.48,
-   "funding_pct": 0.668,
-   "basis_geser_pct": 0.201,
-   "net_pct": 0.031,
+   "funding_pct": 0.673,
+   "basis_geser_pct": 0.128,
+   "net_pct": 0.093,
    "notional": 600.0,
    "lama": false
   }
